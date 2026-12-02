@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68,<76", "wheel>=0.41,<0.46"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worldflowtest"
+version = "1.0.0"
+description = "WorldFlow: generative world model-based testing for autonomous vehicle planners."
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "metadrive-simulator==0.4.3",
+  "numpy>=1.24,<2",
+  "pandas>=2.0,<2.3",
+  "PyYAML>=6.0,<7",
+  "scipy>=1.10,<1.14",
+  "shapely>=2.0,<3",
+  "pillow>=10",
+  "torch==2.7.1",
+  "tqdm>=4.65,<5",
+  "typing-extensions>=4.8,<5",
+]
+
+[project.optional-dependencies]
+public-planners = ["hydra-core", "omegaconf"]
+
+[project.scripts]
+worldflowtest = "worldflowtest.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["worldflowtest*"]

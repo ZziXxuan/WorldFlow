@@ -1,0 +1,111 @@
+schema_version: 1
+mode: development_planner_portfolio_not_formal_evaluation
+
+# This portfolio is intentionally separate from worldflow_game_poc.yaml.  The
+# existing PCWM has a six-entry planner embedding and must not be relabelled as
+# a seven-planner checkpoint.  ID 6 becomes active only after native attacked
+# responses are collected and a new seven-planner PCWM is trained.
+base_pcwm_config: configs/worldflow_game_poc.yaml
+current_pcwm_planner_count: 6
+target_pcwm_planner_count: 7
+target_pcwm_checkpoint: checkpoints/modern/pcwm_multiplanner_v2.pt
+test_split_access_allowed: false
+
+family_collection:
+  status: train_dataset_ready_game_native_labels_repaired_and_audited
+  gate: outputs/planner_evaluation/family_planner_postanchor_gate_v1.json
+  gate_logical_sha256: 222eb45ff8645b2d65e80a15b749101fd26288c5900ca5dcf223dc750c9e7ec0
+  plan: outputs/family_planner_collection_v1_repair1/collection_plan_v1.json
+  plan_file_sha256: 644cc057922bcd900064e4c5e5b95ba8a44c2e3fab5d9cd476cbcb414c6ad9c7
+  plan_contract_sha256: c660bc906d1963e94ea9bf7e509a283988d3afbc3f6beaa1f695d3b6f61d377f
+  bank_ready: outputs/family_planner_collection_v1_repair1/BANK_READY.json
+  bank_ready_logical_sha256: eac8d4155ae31d6a1a0fd97265003d422a07caaacaad46a5dde5658a207a1bac
+  dataset_ready: outputs/family_planner_collection_v1_repair1/DATASET_READY.json
+  dataset_ready_file_sha256: 38af32c6b88c7c1c09d512c84ea4a4e110076c6c6c908d74d77d0910098b31df
+  dataset_ready_logical_sha256: 5cb5a36ed9d89925ac6af4c08c9adf07c56a391e0197da8e61e3b1ed8d87a888
+  game_label_repair_ready: outputs/family_planner_collection_v1_repair1/GAME_LABEL_REPAIR_READY.json
+  game_label_repair_logical_sha256: d49edb0e568d1a8e2e539df7cdee7b5dfd6d991ac23d6416574a0161ff5e2e19
+  predecessor_status: v1_aborted_missing_tester_skip_reason_not_whitelisted
+  source_split: train
+  scene_planner_risk_units: 2088
+  response_records: 2462
+  complete_event_records: 2462
+  primary_failure_records: 1004
+  published_files: 84
+  gpu_indices: [1, 2]
+  measured_collectors_per_gpu: 8
+  sealed_test_accessed: false
+
+planner_registry:
+  - planner_id: 1
+    name: metadrive_idm
+    family: rule_based_reactive
+    runtime: worldflowtest.planners.idm:act
+    identity_kind: source_and_config_sha256
+    train_response_records: 1508
+    status: postanchor_gate_passed_train_collection_complete
+  - planner_id: 2
+    name: ppo
+    family: on_policy_reinforcement_learning
+    runtime: worldflowtest.rl.policy:act
+    checkpoint: checkpoints/vut/rl_main.pt
+    identity_kind: checkpoint_sha256
+    status: existing_checkpoint_requires_matched_reaudit
+  - planner_id: 3
+    name: vector_transformer_il
+    family: object_centric_imitation_learning
+    runtime: worldflowtest.planners.vector_il_policy:act
+    checkpoint: checkpoints/vut/planner_route_v2.pt
+    checkpoint_sha256: 5e44548131587fdbede0bc7aec0d4e18637ce10abd8d57d7ae82f3f30ad70272
+    identity_kind: checkpoint_sha256
+    train_response_records: 466
+    status: postanchor_gate_passed_train_collection_complete
+  - planner_id: 4
+    name: sac
+    family: off_policy_reinforcement_learning
+    runtime: worldflowtest.rl.sac_policy:act
+    checkpoint: checkpoints/vut/rl_sac_seed0.pt
+    checkpoint_sha256: 24e2d04e227bb2354f4d263dc0c9b3258a1906d5f2022374e8ac9ead7335d10d
+    identity_kind: checkpoint_sha256
+    nominal_audit: outputs/planner_evaluation/sac_nominal_val.json
+    nominal_audit_logical_sha256: 131e446868f373ca8c061584e49908f70d6c8018279c159045fbff99dbacc3de
+    status: competence_gate_failed_negative_result_not_in_primary_collection
+  - planner_id: 5
+    name: metadrive_cautious_idm
+    family: conservative_rule_based_reactive
+    runtime: worldflowtest.planners.cautious_idm:act
+    identity_kind: source_and_config_sha256
+    status: phase2_ready_auxiliary_ablation
+  - planner_id: 6
+    name: hierarchical_interactive_game_transformer
+    family: joint_interactive_imitation_learning
+    runtime: worldflowtest.planners.game_il_policy:act
+    checkpoint: checkpoints/vut/planner_game_seed0.pt
+    checkpoint_sha256: 0041ebdcf33a207479210ca311b5a2c6133a715638aff2ff8888c80d8df8c93a
+    identity_kind: checkpoint_sha256
+    method_scope: GameFormer-inspired hierarchical response decoding; not a GameFormer reimplementation
+    train_response_records: 488
+    train_complete_event_records: 488
+    train_primary_failure_records: 144
+    status: postanchor_gate_passed_train_collection_complete_native_labels_repaired
+  - planner_id: 7
+    name: ppo_bc_route_history_planner
+    family: on_policy_reinforcement_learning_with_bc_warm_start
+    runtime: worldflowtest.planners.ppo_bc_policy:act
+    checkpoint: checkpoints/vut/ppo_bc_planner_seed0.pt
+    checkpoint_sha256: a146c7cccb91e4b3d1a6af745ea4159d041e28f61c38141c7e700563e3db3520
+    identity_kind: checkpoint_sha256
+    architecture: ppo_bc_history_route_gated_actor_critic_v1
+    qualification_gate: outputs/planner_evaluation/ppo_bc_planner_postanchor_gate_v1.json
+    qualification_gate_logical_sha256: d32f9fe48d975df7ae13c12fc983387b18565cae4a065d6bdf6ac003df6cc307
+    training_protocol_logical_sha256: 0ad98a1cccc2c726c423fc7df0b88f7610cf61522aa879ca6e84ce0e553c2358
+    status: postanchor_gate_passed_independent_worldflow_validation_ready
+
+activation_gate:
+  require_native_nominal_gate: true
+  require_native_attacked_train_val_responses: true
+  require_new_pcwm_planner_count: 7
+  require_group_disjoint_training: true
+  require_checkpoint_and_runtime_identity_hashes: true
+  prohibit_reusing_old_six_planner_pcwm_as_seven_planner_model: true
+  prohibit_test_outcomes_for_selection: true

@@ -1,0 +1,928 @@
+schema_version: 1
+
+experiment:
+  study: worldflow_game_poc
+  mode: development_only
+  scientific_claims_allowed: false
+  description: >-
+    Single-GPU map-v2 proof of feasibility for Flow Matching proposals, a
+    nominal/response planner-conditioned world model, and budgeted
+    multi-planner test selection.
+  forbidden_splits: [test, sealed_test, qualification]
+
+data:
+  manifest: data/prepared/split_seed0_mapv2.json
+  train_split: train
+  validation_split: val
+  history_steps: 11
+  future_steps: 30
+  neighbor_count: 8
+  map_points: 64
+  state_features: [x, y, speed, yaw]
+  required_arrays:
+    - ego_history
+    - adv_history
+    - neighbor_history
+    - map_context
+    - adv_future
+    - ego_future
+    - drivable_sdf_grid
+    - drivable_grid_origin_xy
+    - drivable_grid_resolution_m
+    - drivable_geometry_valid
+    - drivable_geometry_source
+    - drivable_polygon_sha256
+    - drivable_polygon_count
+    - drivable_geometry_audit_json
+    - ego_size_m
+    - attacker_size_m
+    - ego_size_valid
+    - attacker_size_valid
+  drivable_geometry:
+    version: mapv2
+    source: scenarionet_lane_width_fixed_missing_width_fallback_union_sdf
+    missing_width_policy: fixed_half_width
+    fixed_half_width_m: 1.8
+    bounds_m: [-60.0, 150.0, -80.0, 80.0]
+    resolution_m: 0.5
+    use_drivable_sdf: true
+    require_valid: true
+    distance_scale_m: 10.0
+    token_grid: [4, 6]
+  optional_intervention_arrays:
+    - planner_id
+    - failure_labels
+    - failure_time_index
+    - episode_id
+
+candidate_generator:
+  family: conditional_flow_matching
+  checkpoint: checkpoints/modern/flow.pt
+  checkpoint_role: frozen_proposal_prior
+  candidates_per_scene: 2048
+  integration_steps: 20
+  integration_method: heun
+  guidance_scale: 1.5
+  output_shape: [batch, candidates, 30, 4]
+  kinematic_projection:
+    enabled: true
+    max_speed_mps: 44.0
+    max_acceleration_mps2: 6.5
+    max_deceleration_mps2: 9.0
+    max_jerk_mps3: 14.0
+    max_yaw_rate_rps: 1.1
+    max_lateral_acceleration_mps2: 8.0
+    max_lateral_jerk_mps3: 20.0
+
+candidate_refinement:
+  enabled: true
+  role: flow_prior_local_game_search
+  response_source: native_idm_matched_no_attack_control
+  # One matched control is charged per scene. Native attacked execution remains
+  # the only authority for planner-1 failure labels.
+  response_scope: planner1_native_nominal_best_response_bootstrap
+  steps: 32
+  learning_rate: 0.10
+  max_speed_mps: 44.0
+  max_acceleration_mps2: 6.5
+  max_deceleration_mps2: 9.0
+  max_jerk_mps3: 14.0
+  max_yaw_rate_rps: 1.1
+  max_lateral_acceleration_mps2: 8.0
+  max_lateral_jerk_mps3: 20.0
+  control_limit_safety_factor: 0.995
+  max_acceleration_residual_mps2: 4.0
+  max_yaw_rate_residual_rps: 0.7
+  collision_soft_temperature_m: 0.20
+  time_softmax_temperature_m: 0.20
+  minimum_attacker_road_clearance_m: 0.10
+  road_soft_temperature_m: 0.20
+  road_penalty_weight: 8.0
+  collision_objective_weight: 4.0
+  flow_prior_weight: 0.005
+  plausibility_weight: 0.01
+  kinematic_barrier_weight: 8.0
+  kinematic_barrier_temperature: 0.20
+  minimum_margin_improvement_m: 0.10
+  gradient_clip_norm: 10.0
+
+planner_conditioned_world_model:
+  model_type: planner_conditioned_world
+  checkpoint: checkpoints/modern/planner_world_mapv2_pretrain.pt
+  verified_checkpoint: checkpoints/modern/pcwm_mapv2_phase2_verified.pt
+  planner_count: 6
+  planner_ids:
+    offline_recorded_driver: 0
+    rule_based: 1
+    rl: 2
+    transformer_il: 3
+    sac: 4
+    cautious_idm: 5
+  planner_registry:
+    - planner_id: 0
+      name: offline_recorded_driver
+      implementation: dataset_recorded_ego_future
+      identity_kind: dataset_provenance
+      readiness: phase1_only
+    - planner_id: 1
+      name: metadrive_idm
+      implementation: worldflowtest.planners.idm:act
+      identity_kind: source_and_config_sha256
+      readiness: phase2_ready
+      parameters:
+        normal_speed_kmh: 30
+        distance_wanted_m: 10.0
+        time_wanted_s: 1.5
+        lane_change_enabled: true
+        safe_lane_change_distance_m: 15.0
+    - planner_id: 2
+      name: rl_main
+      implementation: worldflowtest.rl.policy:act
+      identity_kind: checkpoint_sha256
+      checkpoint: checkpoints/vut/rl_main.pt
+      readiness: phase2_ready
+    - planner_id: 3
+      name: transformer_il
+      implementation: worldflowtest.planners.vector_il_policy:act
+      identity_kind: checkpoint_sha256
+      checkpoint: checkpoints/vut/planner_route_v2.pt
+      readiness: implementation_ready_checkpoint_not_trained
+    - planner_id: 4
+      name: sac
+      implementation: worldflowtest.rl.sac_policy:act
+      identity_kind: checkpoint_sha256
+      checkpoint: checkpoints/vut/rl_sac_seed0.pt
+      readiness: implementation_ready_checkpoint_not_trained
+    - planner_id: 5
+      name: metadrive_cautious_idm
+      implementation: worldflowtest.planners.cautious_idm:act
+      identity_kind: source_and_config_sha256
+      readiness: phase2_ready_auxiliary_rule_based_ablation
+  phase_contract:
+    active_phase: phase1_bootstrap
+    phase1_bootstrap_planner_ids: [0]
+    phase2_verified_planner_ids: [1, 2, 3, 4, 5]
+    reject_unverified_planners_in_phase1: true
+  screening_planner_ids: [0]
+  failure_types:
+    - ego_attacker_collision
+    - ego_offroad
+    - near_miss
+    - hard_brake
+    - route_failure
+  architecture:
+    model_dim: 256
+    num_heads: 8
+    agent_temporal_layers: 2
+    map_layers: 2
+    scene_layers: 4
+    attack_layers: 3
+    interaction_layers: 4
+    feedforward_dim: 1024
+    novelty_dim: 64
+    dropout: 0.1
+  inference:
+    candidate_chunk_size: 1024
+    cache_scene_encoding: true
+    predict_all_planners_in_one_batch: true
+
+primary_failure:
+  mode: geometry_surrogate
+  objectives: [ego_attacker_obb_collision, ego_footprint_offroad]
+  require_drivable_sdf: true
+  attacker_must_remain_onroad: true
+  require_source_vehicle_dimensions: true
+  surrogate_provenance: pcwm_response_geometry_surrogate
+  simulator_label_provenance: native_planner_metadrive_observed_trace_only
+  default_ego_length_m: 4.8
+  default_ego_width_m: 2.0
+  default_attacker_length_m: 4.8
+  default_attacker_width_m: 2.0
+  collision_temperature_m: 0.35
+  offroad_temperature_m: 0.35
+  # One raster cell: this is declared discretization tolerance, not a learned
+  # relaxation of the native MetaDrive out_of_road label used in Phase 2.
+  road_boundary_tolerance_m: 0.5
+
+# Phase 1/2 settings above remain frozen for reproducible data generation.
+# The Phase-3 evaluator reads this separate binding and must not silently fall
+# back to the bootstrap checkpoint or its geometry-only ranking signal.
+phase3_verified_idm:
+  status: calibration_frozen_development_ready
+  planner_ids: [1]
+  checkpoint: checkpoints/modern/pcwm_mapv2_phase2_verified.pt
+  checkpoint_sha256: 97a9ea9af09ac42ebeec33b7370b55551159da3cb5b852f600930d79e6c9bd5c
+  calibration_artifact: checkpoints/modern/pcwm_mapv2_phase2_idm_calibration.json
+  calibration_artifact_sha256: dfe0071d8e4088f713a09224b182bfa5aaaf48c1e8ad8a5919db3129e713e5d4
+  learned_failure_indices: [0, 1]
+  learned_failure_names: [ego_attacker_collision, ego_offroad]
+  calibration_split: val
+  final_evaluation_split: test
+  prohibit_calibration_on_final_evaluation: true
+  require_drivable_sdf: true
+  # Must match map-v2's one-cell discretization tolerance above.
+  road_boundary_tolerance_m: 0.5
+  final_failure_authority: native_metadrive_observed_trace_only
+
+# Validation-selected development policy. This block does not authorize test:
+# it records the selected mixture and its auditable grid artifact only.
+phase3_hybrid_development:
+  status: validation_selected_not_final_test_authorized
+  learned_weight: 0.5
+  geometry_weight: 0.5
+  weight_grid: [0.0, 0.25, 0.5, 0.75, 1.0]
+  weight_grid_artifact: outputs/phase3_dev_hybrid_grid/hybrid_weight_grid.json
+  weight_grid_artifact_sha256: 90c1d89a38c71b445f3c11d5eb86efa461243d5b9ecdb27086fe5a4f24fb9308
+  matched_comparison_artifact: outputs/phase3_dev_hybrid_grid/hybrid_matched_val_comparison.json
+  matched_comparison_artifact_sha256: 7e97e53225e7e303f8eedad0a3e1df73b79b716d62d0047ae5739cf891867054
+  selection_split: val
+  prohibit_final_test: true
+
+# Train-fitted execution-admissibility model. The label is native invalidity
+# caused by the designated attacker contacting a third-party vehicle. This is
+# multiplied with hybrid failure risk as expected valid-failure utility; it is
+# never treated as a MetaDrive failure label or a hard candidate exclusion.
+phase3_interaction_validity_development:
+  status: train_fitted_validation_supported_not_final_test_authorized
+  schema: worldflowtest.third_party_cv_logistic_validity_v1
+  trajectory_model: constant_speed_constant_yaw_from_last_valid_neighbor_state
+  training_split: train
+  training_examples: 963
+  training_invalid: 110
+  invalid_logit_distance_weight: -0.3733062148094177
+  invalid_logit_bias: 0.5220192074775696
+  distance_clip_m: 50.0
+  train_auroc: 0.9010710860066077
+  diagnostic_val_auroc: 0.8879411764705882
+  fusion: hybrid_failure_probability_times_execution_validity_probability
+  selected_validity_strength: 1.0
+  selected_semantics: complete_expected_valid_utility
+  prohibit_final_test: true
+
+# Iteration-1 model trained on both cut-in and hard-brake native-IDM responses.
+# The checkpoint is development-selected and does not replace the immutable
+# Phase-2 binding or authorize access to the sealed test split.
+phase3_multirisk_pcwm_development:
+  status: validation_selected_not_final_test_authorized
+  checkpoint: checkpoints/modern/pcwm_mapv2_phase3_multirisk.pt
+  checkpoint_sha256: c156603baa346ae4cfee2113ed17d0e9f85f54efda12d6d0f07269268e8d7371
+  calibration_artifact: checkpoints/modern/pcwm_mapv2_phase3_multirisk_calibration.json
+  calibration_artifact_sha256: d129c7d4c0d7324bce545e84e9120a8386e54d12634046ff1934d1968f494da4
+  initialized_from: checkpoints/modern/pcwm_mapv2_phase2_verified.pt
+  training_examples: 1700
+  validation_examples: 346
+  training_attack_families: [cut-in, hard-brake]
+  completed_epochs: 150
+  best_epoch: 9
+  primary_union_val:
+    auroc: 0.8997245179063361
+    average_precision: 0.7831879993039444
+    negative_log_likelihood: 0.4193877078426981
+    brier_score: 0.12951651902422318
+  matched_old_checkpoint_combined_val:
+    calibration_artifact: checkpoints/modern/pcwm_mapv2_phase2_combined_val_calibration.json
+    calibration_artifact_sha256: cc5ae6ab54367efb33c14e42d0bbbbe1566bbf2742e47155b9a2e3cf4d13e4bc
+    auroc: 0.8795959595959596
+    average_precision: 0.7238640819438802
+    negative_log_likelihood: 0.5253436537673628
+    brier_score: 0.1559205249665036
+  prohibit_final_test: true
+
+# The current single-planner game is a finite-budget Stackelberg best response:
+# IDM is fixed, while the tester allocates one global budget across scenes and
+# attack families. Full execution-validity multiplication avoids rewarding
+# attacks that are likely to collide with an unrelated third-party vehicle.
+phase3_global_budget_game_development:
+  status: prospective_validation_executed_not_final_test_authorized
+  mode: global_budget_expected_valid_full_utility
+  attack_families: [cut-in, hard-brake]
+  total_budget: 208
+  per_scene_cap: 4
+  failure_weight: 1.0
+  uncertainty_weight: 0.20
+  realism_weight: 0.15
+  execution_validity_strength: 1.0
+  outcome_coverage_weight: 0.0
+  retrospective_outcome_blind_selection:
+    executions: 208
+    executed_scenes: 54
+    failures: 89
+    invalid_attacks: 28
+    failure_scenes: 28
+    executions_by_attack: {cut-in: 103, hard-brake: 105}
+    failures_by_attack: {cut-in: 44, hard-brake: 45}
+    attack_type_entropy: 0.6931009520349313
+    contact_sector_entropy: 1.214824709280774
+    collision_time_entropy: 0.9161677457451587
+  prospective_execution:
+    executions: 208
+    executed_scenes: 54
+    failures: 88
+    invalid_attacks: 28
+    valid_executions: 180
+    failure_scenes: 28
+    executions_by_attack: {cut-in: 104, hard-brake: 104}
+    failures_by_attack: {cut-in: 45, hard-brake: 43}
+    attack_type_entropy: 0.6931471805579453
+    contact_sector_entropy: 1.2226088063347138
+    collision_time_entropy: 0.9060572229444037
+  prospective_execution_plan: outputs/phase3_global_game_prospective/global_game_execution_plan_val.json
+  prospective_execution_plan_sha256: f8d13280323a1fb1c89c537042332790f930af2a42409fb9e03427a29b7bfcf9
+  prospective_execution_results: outputs/phase3_global_game_prospective/global_game_execution_results_val.json
+  prospective_execution_results_sha256: 5b92865e9932bfb3bf1b56db659323abe210a2e6485e6856c8a30b3a6b3bffcf
+  prospective_comparison_artifact: outputs/phase3_global_game_prospective/prospective_global_game_comparison_val.json
+  prospective_comparison_artifact_sha256: b2086e7b109c5c0ff1f5293e209d1d807a97bee52ae5df75920d1ca8bc1cbb24
+  selected_plan_artifact: outputs/phase3_dev_multirisk_checkpoint_probe/mixed_attack_game_val.json
+  selected_plan_artifact_sha256: 60b84dbefbd58546a1f1774b12d77349ad5fda0324a6366e245dba7172cd0225
+  old_policy_comparison_artifact: outputs/phase3_dev_multirisk_checkpoint_probe/old_soft075_vs_multirisk_expected_valid1_global_game.json
+  old_policy_comparison_artifact_sha256: 0d5aad298f1b4807b08d46a623735fcf0cf55164a417c46054b0563ee767ac61
+  family_expert_ablation_artifact: outputs/phase3_dev_family_expert_game/mixed_attack_game_val.json
+  family_expert_ablation_artifact_sha256: 675589e1cc24f9f77959ca58635f07585ea1f851d13f77979ed3185c4f6e10a9
+  prospective_paired_against_same_model_cut_in_only:
+    failure_delta: 13
+    failure_delta_ci95: [2.0, 25.0]
+    invalid_delta: -5
+    invalid_delta_ci95: [-12.0, 1.0]
+    bootstrap_replicates: 20000
+  prospective_paired_against_old_mixed_policy:
+    failure_delta: 7
+    failure_delta_ci95: [-8.0, 23.0]
+    invalid_delta: 0
+    invalid_delta_ci95: [-10.0, 10.0]
+    bootstrap_replicates: 20000
+  collision_mode_coverage_status: rejected_predicted_mode_accuracy_insufficient
+  collision_mode_diagnostic:
+    predicted_contact_sector_accuracy: 0.35064935064935066
+    predicted_time_bin_accuracy: 0.6493506493506493
+    conclusion: >-
+      Do not optimize predicted contact-sector/time coverage until an outcome
+      descriptor head is trained and independently validated.
+  prohibit_final_test: true
+
+# Phase 4 upgrades only the single verified native-IDM model. The temporal
+# decoder sees the full 30-step PCWM interaction sequence and is trained on
+# native MetaDrive collision occurrence, contact sector, and event time. Its
+# soft modes add marginal coverage to the existing expected-valid game; they
+# do not replace simulator authority or the original risk utility.
+phase4_idm_outcome_game_development:
+  status: trained_calibrated_prospective_validation_executed
+  planner_id: 1
+  planner_name: metadrive_idm
+  attack_families: [cut-in, hard-brake]
+  composite_checkpoint: checkpoints/modern/pcwm_mapv2_phase4_idm_outcome_transformer.pt
+  composite_checkpoint_sha256: 0e02f6900ad545afbc5fc4344b561c138af35124257727011db9738b3f29d265
+  exported_pcwm_checkpoint: checkpoints/modern/pcwm_mapv2_phase4_idm_joint.pt
+  exported_pcwm_checkpoint_sha256: 0206c0f51b3dbfaa2da13348f81e032e8850d98bab014608bbee8c289e525d39
+  pcwm_calibration_artifact: checkpoints/modern/pcwm_mapv2_phase4_idm_joint_calibration.json
+  pcwm_calibration_artifact_sha256: 8d3e07c560c6c095cae5fe5c4bbcedd75e22905df2e29c452db67c21faa60d85
+  outcome_calibration_artifact: checkpoints/modern/pcwm_mapv2_phase4_idm_outcome_transformer_calibration.json
+  outcome_calibration_artifact_sha256: e6a1519b766502c82ac073e0b95dff9504ee5254c21efca0c80f1e80357414f3
+  training_summary: outputs/phase4_idm_outcome_transformer/training_summary.json
+  training_summary_sha256: 7b57e837a432bdeb7218f279dca8e30141695de051a0fce8a89fe7609ee45cf8
+  architecture:
+    family: temporal_transformer_multitask_discrete_hazard
+    interaction_dim: 256
+    model_dim: 192
+    heads: 6
+    layers: 3
+    horizon: 30
+    tasks: [collision_occurrence, contact_sector, collision_event_time]
+  training:
+    examples: 1700
+    collision_examples: 654
+    stage1_best_epoch: 8
+    stage2_best_epoch: 6
+    stage2_pcwm_scope: final_interaction_decoder_layer_and_norm
+    response_distillation_preservation: true
+  validation:
+    examples: 346
+    collision_examples: 121
+    collision_auroc: 0.9220936639118458
+    collision_average_precision: 0.8705670873393454
+    collision_calibrated_nll: 0.33044396989465336
+    learned_contact_sector_accuracy: 0.8264462809917356
+    geometry_contact_sector_accuracy: 0.5785123966942148
+    learned_contact_sector_macro_f1: 0.7219658268409791
+    geometry_contact_sector_macro_f1: 0.5112876889192679
+    learned_event_time_bin_accuracy: 0.8512396694214877
+    geometry_event_time_bin_accuracy: 0.7272727272727273
+    learned_event_time_mae_steps: 2.15702479338843
+    geometry_event_time_mae_steps: 5.107438016528926
+  outcome_coverage_weight: 1.0
+  selection_objective: expected_valid_utility_plus_marginal_soft_outcome_coverage
+  simulator_outcomes_remain_authority: true
+  prohibit_final_test: true
+
+# Phase 5 adds a directly supervised residual over the 4 contact sectors by
+# 3 collision-time bins.  It is retained as a diversity-oriented challenger:
+# validation accuracy falls relative to the factorized Phase-4 head, while
+# macro F1 and calibrated NLL improve on the 12-way joint outcome target.
+# Native MetaDrive execution remains the only authority for reported events.
+phase5_idm_joint_outcome_game_development:
+  status: prospective_validation_positive_not_statistically_resolved
+  planner_id: 1
+  planner_name: metadrive_idm
+  attack_families: [cut-in, hard-brake]
+  composite_checkpoint: checkpoints/modern/pcwm_mapv2_phase5_idm_joint_outcome_transformer.pt
+  composite_checkpoint_sha256: ad70fedf6a0515611ec1060591eb76748cf74459301a90f0926e0e14a003add0
+  exported_pcwm_checkpoint: checkpoints/modern/pcwm_mapv2_phase5_idm_joint.pt
+  exported_pcwm_checkpoint_sha256: c415f136f80e1b3a196ff1897b2cb7aa1861688e812a07908911a91152f5b189
+  pcwm_calibration_artifact: checkpoints/modern/pcwm_mapv2_phase5_idm_joint_calibration.json
+  pcwm_calibration_artifact_sha256: 841d07ee4494e6867613e1801414fb741066e227805c6dc9eff8eb2c5706f10d
+  outcome_calibration_artifact: checkpoints/modern/pcwm_mapv2_phase5_idm_joint_outcome_transformer_calibration.json
+  outcome_calibration_artifact_sha256: 8c76dec501883137707961523a8e4440090c858a26e40a980a68f0870599851d
+  training_summary: outputs/phase5_idm_joint_outcome_transformer/training_summary.json
+  training_summary_sha256: 31d97fabf78132214053e4ec301b49a4aca61ef13244ddbe11d6a0591a163cff
+  factorized_baseline_audit: checkpoints/modern/pcwm_mapv2_phase4_idm_outcome_transformer_joint_audit.json
+  factorized_baseline_audit_sha256: a652bc0781318714ecd4c62725b21459a4c9094d028977b743234ed8ff2e4dd5
+  architecture:
+    family: temporal_transformer_multitask_discrete_hazard_joint_residual
+    interaction_dim: 256
+    model_dim: 192
+    heads: 6
+    layers: 3
+    horizon: 30
+    joint_classes: 12
+    tasks: [collision_occurrence, contact_sector, collision_event_time, sector_time_joint]
+  training:
+    examples: 1700
+    collision_examples: 654
+    stage1_best_epoch: 11
+    stage2_best_epoch: 6
+    stage2_pcwm_scope: final_interaction_decoder_layer_and_norm
+    response_distillation_preservation: true
+  validation:
+    examples: 346
+    collision_examples: 121
+    collision_auroc: 0.9201836547291092
+    collision_average_precision: 0.8610739510777485
+    collision_calibrated_nll: 0.33011350619860363
+    contact_sector_accuracy: 0.7768595041322314
+    contact_sector_macro_f1: 0.7017047219633428
+    event_time_bin_accuracy: 0.8099173553719008
+    event_time_mae_steps: 2.190082644628099
+    joint_accuracy: 0.6280992031097412
+    joint_macro_f1_12class: 0.4932947228551586
+    joint_calibrated_nll: 0.9695188999176025
+    factorized_baseline_joint_accuracy: 0.6859503984451294
+    factorized_baseline_joint_macro_f1_12class: 0.4235302000725243
+    factorized_baseline_joint_calibrated_nll: 1.0244261026382446
+  outcome_coverage_weight: 16.0
+  selection_objective: constrained_expected_valid_utility_plus_marginal_soft_joint_outcome_coverage
+  prediction_only_weight_selection:
+    grid: [0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0]
+    minimum_base_utility_retention: 0.99
+    selected_weight: 16.0
+    selected_base_utility_retention: 0.99052788
+    baseline_predicted_coverage: 2.62091114
+    selected_predicted_coverage: 2.72025796
+    simulator_outcomes_consulted: false
+    audit: outputs/idm_joint_outcome_global_game_prospective/coverage_weight_selection_audit_val.json
+    audit_sha256: 603d571631208f99c69567bddd7a2a3748caf4b7773f30ddba5b017d2ffbf24d
+  prospective_validation:
+    executions: 208
+    executed_scenes: 54
+    failures: 90
+    invalid_attacks: 23
+    failure_scenes: 28
+    executions_by_attack: {cut-in: 105, hard-brake: 103}
+    failures_by_attack: {cut-in: 40, hard-brake: 50}
+    contact_sector_entropy: 1.2920556514497787
+    collision_time_entropy: 0.8772935269568043
+    collision_joint_mode_entropy: 2.6578075880721843
+    plan: outputs/idm_joint_outcome_global_game_prospective/pareto_joint_coverage_execution_plan_val.json
+    plan_sha256: b09fc9eb9466125d47ff8a52c7e3e63b35dd68dc9cba4eba9ccd119be1c5626a
+    results: outputs/idm_joint_outcome_global_game_prospective/pareto_joint_coverage_execution_results_val.json
+    results_sha256: 475de4e5e3c0bcb524762ce6785d6c1c3c70127170933ff91c569187daa60fd8
+  matched_no_coverage_validation:
+    executions: 208
+    failures: 89
+    invalid_attacks: 24
+    failure_scenes: 28
+    contact_sector_entropy: 1.2482590638937001
+    collision_time_entropy: 0.9021806275690953
+    collision_joint_mode_entropy: 2.6138829813197613
+    plan_sha256: bab2d71a247b991bc985d66f12c996d61d498a6c13ad87211f56d73cb0c6e1cd
+    results_sha256: 90693b23c6d39ed6d11e066782e5710d1d722c6a8bbdfa6dbcc993c0333710b9
+  paired_development_comparison:
+    joint_entropy_delta: 0.043924606752423045
+    joint_entropy_delta_ci95: [-0.0854242591472865, 0.22926409531851857]
+    joint_entropy_probability_gt_zero: 0.7909
+    sector_entropy_delta: 0.043796587556078403
+    failures_delta: 1
+    invalid_attacks_delta: -1
+    conclusion: positive_development_signal_not_statistically_resolved
+    artifact: outputs/idm_joint_outcome_global_game_prospective/pareto_joint_coverage_vs_no_coverage_paired_val.json
+    artifact_sha256: 4637b2cdf70363681101b9df834aae5220b71af8964e814f9f78f86b5557e409
+  simulator_outcomes_remain_authority: true
+  prohibit_final_test: true
+
+# Phase 6 tests capped square-root inverse-frequency weights on the direction
+# and 12-way joint losses. It improves direction balance but degrades the
+# primary joint descriptor metrics, so it is preserved as a rejected ablation.
+phase6_idm_balanced_outcome_ablation:
+  status: rejected_does_not_replace_phase5
+  composite_checkpoint: checkpoints/modern/pcwm_mapv2_phase6_idm_balanced_outcome_transformer.pt
+  composite_checkpoint_sha256: 240e476380b63fdb025ca43508411a04fd79438d63a5f9e8bfdbce382883c5e8
+  exported_pcwm_checkpoint: checkpoints/modern/pcwm_mapv2_phase6_idm_balanced_joint.pt
+  exported_pcwm_checkpoint_sha256: 7cc5e431c67bd03d25526a0a87ad175cb6f00688b81d7bead88c7ca016b92fb3
+  pcwm_calibration_artifact: checkpoints/modern/pcwm_mapv2_phase6_idm_balanced_joint_calibration.json
+  pcwm_calibration_artifact_sha256: 4ec5eba9b16f6dbce2eb19f30b28e274ab1920ebf3478aba4e54e8beaef26f13
+  outcome_calibration_artifact: checkpoints/modern/pcwm_mapv2_phase6_idm_balanced_outcome_transformer_calibration.json
+  outcome_calibration_artifact_sha256: d4f0908454d99d975174e112d0b64b3a27651c774395002b9e0d076b06e117dd
+  training_summary: outputs/phase6_idm_balanced_outcome_transformer/training_summary.json
+  training_summary_sha256: dc191f350dc7d298d29a2b2ba4a421caafa8555c1b29d90d3f6106a227552bd0
+  train_joint_class_counts: [3, 71, 127, 3, 21, 19, 35, 44, 136, 25, 92, 78]
+  class_balance: capped_sqrt_inverse_frequency
+  class_balance_power: 0.5
+  class_weight_cap_ratio: 4.0
+  validation:
+    collision_auroc: 0.9175573921028467
+    contact_sector_macro_f1: 0.7213827838827839
+    joint_accuracy: 0.6198347210884094
+    joint_macro_f1_12class: 0.47142524402960845
+    joint_calibrated_nll: 1.0121549367904663
+  rejection_basis:
+    phase5_joint_macro_f1_12class: 0.4932947228551586
+    phase5_joint_calibrated_nll: 0.9695188999176025
+    conclusion: simple_loss_reweighting_is_not_a_sufficient_long_tail_solution
+  test_split_accessed: false
+
+# Phase 7 uses train-only rare joint-mode active collection and selects the
+# checkpoint by the 12-way joint macro F1 that the diversity head is designed
+# to optimize.  It replaces Phase 5 for development screening after passing
+# explicit retention gates; no sealed-test scene has been consumed.
+phase7_active_joint_outcome_game_development:
+  status: development_main_replaces_phase5_pending_sealed_test
+  planner_id: 1
+  planner_name: metadrive_idm
+  attack_families: [cut-in, hard-brake]
+  composite_checkpoint: checkpoints/modern/pcwm_mapv2_phase7_joint_select_outcome_transformer.pt
+  composite_checkpoint_sha256: 6bf4b9766b80e5eef79d0d7b4ff2179f18fadd270978cd1f5fe9d262ab00c804
+  exported_pcwm_checkpoint: checkpoints/modern/pcwm_mapv2_phase7_joint_select.pt
+  exported_pcwm_checkpoint_sha256: c3b725936d0946c496b3b03c9ee0516a50e015bb11482fbd40c412932dfb84ab
+  pcwm_calibration_artifact: checkpoints/modern/pcwm_mapv2_phase7_joint_select_calibration.json
+  pcwm_calibration_artifact_sha256: f89c4ebc1c671f7e4f4b8305f3d67e82164c60264e81bef19616245690087637
+  outcome_calibration_artifact: checkpoints/modern/pcwm_mapv2_phase7_joint_select_outcome_transformer_calibration.json
+  outcome_calibration_artifact_sha256: fd46a535794f56db2cf75a78f7c3219361bfb6e4eb1585c766faf2bf217c8eb2
+  training_summary: outputs/phase7_joint_select_outcome_transformer/training_summary.json
+  training_summary_sha256: 2a415600e22cb202026de88a840d9c25f819ca9b2dfdca1c8397e3aeaa3d60a6
+  training_view_manifest: outputs/phase7_multirisk_data/train/manifest.json
+  training_view_manifest_sha256: e2626fa147cec223c08f4366fe1eb6a033e46ab46ea97cc3b535f5c917e314d1
+  candidate_comparison_audit: outputs/phase7_active_outcome_comparison.json
+  candidate_comparison_audit_sha256: 207c52cc57eadcc27c682538f8ec4158de36b49f722eca9d6c349fe91e635235
+  active_collection:
+    joint_mode_targets: outputs/phase7_active_train_collection/joint_mode_targets.json
+    joint_mode_targets_sha256: a4ab1d73c300e6b74fa0925214034f388fb3e00080e324b88d71b4b35ed90ab5
+    prediction_only_weight_audit: outputs/phase7_active_train_collection/active_weight_selection_audit.json
+    prediction_only_weight_audit_sha256: aece2f921296b5d3eb6f30e1670fdb24af4328759cb5c96d942da8d92a57b02d
+    frozen_plan: outputs/phase7_active_train_collection/active_train_collection_plan.json
+    frozen_plan_sha256: e353ebcfe54d18b42633751cf0276909b0bbaa63c037db220499171ef4cd8876
+    collection_summary: outputs/phase7_active_train_collection/collection_summary.json
+    collection_summary_sha256: 580113fb9fd4b6ddf4b804b2f24d3052a3eb5739a36163077bf5dc5920a7e76e
+    dense_candidates: 195065
+    excluded_existing_responses: 1362
+    dynamically_screened_candidates: 17096
+    planned_executions: 624
+    executed_scenes: 165
+    valid_responses: 605
+    invalid_attacks: 19
+    collision_failures: 514
+    collision_joint_mode_entropy: 2.8113611500922793
+    outcomes_consulted_during_plan_selection: false
+    split: train
+  training:
+    examples: 2305
+    collision_examples: 1168
+    selection_metric: joint_macro_f1_12class
+    stage1_best_epoch: 90
+    stage2_best_epoch: 11
+    joint_label_smoothing: 0.0
+    class_weights: null
+  validation:
+    examples: 346
+    collision_examples: 121
+    collision_auroc: 0.9410835629017448
+    collision_average_precision: 0.8650110360865244
+    collision_calibrated_nll: 0.2857755422592163
+    contact_sector_accuracy: 0.7933884297520661
+    contact_sector_macro_f1: 0.7267259056732741
+    event_time_bin_accuracy: 0.8760330578512396
+    event_time_mae_steps: 2.1322314049586777
+    joint_accuracy: 0.6859503984451294
+    joint_macro_f1_12class: 0.5398562701608277
+    joint_calibrated_nll: 1.0136243104934692
+  delta_vs_phase5:
+    collision_auroc: 0.02089990817263554
+    collision_average_precision: 0.003937085008775876
+    collision_calibrated_nll: -0.044337958097457886
+    contact_sector_macro_f1: 0.02502118370993134
+    event_time_bin_accuracy: 0.06611570247933884
+    joint_accuracy: 0.057851195335388184
+    joint_macro_f1_12class: 0.04656154730566914
+    joint_calibrated_nll: 0.0441054105758667
+  retention_gates_passed: true
+  selection_caveat: development_validation_reused_for_early_stop_calibration_and_model_selection
+  simulator_outcomes_remain_authority: true
+  prohibit_final_test: true
+
+# Phase 8 keeps the Phase-7 PCWM/Transformer path, adds explicit temporal
+# TTC/THW/DRAC/closing-rate evidence, and learns a conditional Flow Matching
+# distribution over the native-IDM response.  Candidate 3 is promoted only
+# after the response-mixture validation passes every Phase-7 retention gate.
+phase8_generative_hierarchical_world_development:
+  status: development_main_replaces_phase7_pending_sealed_test
+  planner_id: 1
+  planner_name: metadrive_idm
+  attack_families: [cut-in, hard-brake]
+  composite_checkpoint: checkpoints/modern/pcwm_mapv2_phase8_generative_hierarchical_candidate3.pt
+  composite_checkpoint_sha256: cf7374ac77f302f674338575d551427313055347ab8c2237d5d1703e1f978b59
+  exported_pcwm_checkpoint: checkpoints/modern/pcwm_mapv2_phase8_generative.pt
+  exported_pcwm_checkpoint_sha256: da818e1dab9040fbaa9b9fc6b15f8e38485284a11a04b5beee7e490bba4daa0d
+  pcwm_calibration_artifact: checkpoints/modern/pcwm_mapv2_phase8_generative_calibration.json
+  pcwm_calibration_artifact_sha256: 80d07ca92c589f1d0f1fd577ad4a746df8ab9ca0ca18443709dfd287f9880b0c
+  outcome_calibration_artifact: checkpoints/modern/pcwm_mapv2_phase8_generative_hierarchical_candidate3_calibration.json
+  outcome_calibration_artifact_sha256: 36584f95dd9abb661e62f1d5b7484c07466361a7d243b851f687aa43b104cc26
+  training_summary: outputs/phase8_generative_hierarchical_candidate3/training_summary.json
+  training_summary_sha256: 2c209b2606bc37c3a4c7af1b6e9b2ea5e7bfc6dde24785a57a5d05f63a616291
+  response_mixture_audit: outputs/phase8_generative_hierarchical_candidate3/response_flow_mixture_validation.json
+  response_mixture_audit_sha256: 75fa3ecdc69a7b93a2f3c3f6052088794b11de0bbdb1054a9687c79d30912d2e
+  response_runtime_benchmark: outputs/phase8_generative_hierarchical_candidate3/response_flow_runtime_benchmark.json
+  response_runtime_benchmark_sha256: 7e5116579bfb9cb52da38678bfe7403dfc8746ccdabfde069d00398199e046d2
+  candidate_comparison_audit: outputs/phase8_generative_world_comparison.json
+  candidate_comparison_audit_sha256: 08d59d43f216b4fa24a25b5d5d4f639cfdfcee22520b5ff505769d81e4ca7064
+  architecture:
+    interaction_backbone: map_conditioned_pcwm_transformer
+    outcome_decoder: hierarchical_residual_adapter_transformer
+    response_distribution: conditional_flow_matching
+    kinematic_feature_version: 2
+    explicit_auxiliary_evidence:
+      - radial_closing_speed
+      - time_to_collision
+      - time_headway
+      - deceleration_rate_to_avoid_collision
+      - collision_margin_rate
+    response_samples: 8
+    response_flow_integration_steps: 8
+    response_flow_method: heun
+    response_flow_prior_scale: 0.15
+    deployment_runtime: phase8_response_probability_mixture
+  training:
+    examples: 2305
+    validation_examples: 346
+    selected_stage: stage2
+    selection_metric: constrained_joint_macro_f1
+    stage2_best_epoch: 16
+    candidate1_rejection: sector_macro_f1_below_phase7_retention_gate
+    candidate2_rejection: only_marginal_joint_gain_from_full_hierarchy_replacement
+    candidate3_policy: preserve_phase7_joint_residual_and_learn_zero_initialized_hierarchy_adapter
+  response_validation:
+    samples_per_response: 8
+    integration_steps: 8
+    pcwm_mean_fde_m: 3.975262403488159
+    flow_min_fde_m: 2.8208541870117188
+    endpoint_diversity_m: 2.0228936672210693
+    ttc_below_1p5s_precision: 0.9301075268817204
+    ttc_below_1p5s_recall: 0.9351351351351351
+    minimum_ttc_mae_s: 0.5290381908416748
+    minimum_distance_mae_m: 1.2704130411148071
+    maximum_collision_margin_mae_m: 1.2025032043457031
+  runtime_benchmark:
+    protocol: 346_validation_rows_8_responses_8_heun_steps_bf16_gpu2
+    inference_seconds_excluding_loading: 0.8775126580148935
+    input_rows_per_second: 394.2963065429964
+    generated_response_paths_per_second: 3154.370452343971
+    peak_cuda_allocated_bytes: 220592640
+    peak_cuda_reserved_bytes: 291504128
+    process_wall_seconds_including_loading: 3.08
+    boundary: not_a_1024_candidate_scene_or_simulator_speedup_claim
+  validation_response_mixture:
+    collision_auroc: 0.94633608815427
+    collision_average_precision: 0.8943813154116048
+    collision_calibrated_nll: 0.27373930763431714
+    contact_sector_accuracy: 0.8264462809917356
+    contact_sector_macro_f1: 0.764781746031746
+    event_time_bin_accuracy: 0.9338842975206612
+    event_time_mae_steps: 1.9256198347107438
+    joint_accuracy: 0.768595041322314
+    joint_macro_f1_12class: 0.5887779593347862
+    joint_calibrated_nll: 0.9191452264785767
+  delta_vs_phase7:
+    collision_auroc: 0.005252525252525175
+    collision_average_precision: 0.029370279325080406
+    collision_calibrated_nll: -0.012036234624899167
+    contact_sector_macro_f1: 0.03805584035847187
+    event_time_bin_accuracy: 0.05785123966942152
+    joint_accuracy: 0.08264464287718465
+    joint_macro_f1_12class: 0.04892168917395845
+    joint_calibrated_nll: -0.09447908401489258
+  promotion_gates_passed: true
+  simulator_outcomes_remain_authority: true
+  auxiliary_kinematic_metrics_are_not_failure_labels: true
+  learned_planner_supported: false
+  sealed_test_supported: false
+  prohibit_final_test: true
+
+# Phase 9 preserves every Phase-8 PCWM and response-Flow tensor exactly, keeps
+# the five learned Phase-8 kinematic channels, and appends ten explicitly
+# defined physics-v3 channels.  A task-isolated residual decoder learns only
+# the joint sector/time correction, so collision, sector and time heads cannot
+# regress during this upgrade.
+phase9_physics_world_development:
+  status: development_main_replaces_phase8_pending_sealed_test
+  planner_id: 1
+  planner_name: metadrive_idm
+  attack_families: [cut-in, hard-brake]
+  composite_checkpoint: checkpoints/modern/pcwm_mapv2_phase9_physics_candidate3.pt
+  composite_checkpoint_sha256: 2180a61738a504e6088526ebe7431fbb05ab1c2daa7a3086170298a89979eb0c
+  exported_pcwm_checkpoint: checkpoints/modern/pcwm_mapv2_phase9_physics.pt
+  exported_pcwm_checkpoint_sha256: d766a21afed16c28a83be9f94f82cbdeb20da2255140817c599ff468b5b579aa
+  pcwm_calibration_artifact: checkpoints/modern/pcwm_mapv2_phase9_physics_calibration.json
+  pcwm_calibration_artifact_sha256: 3a747ca91804f3b546ba9e306606f7cb25345dae005fdf3c1d78edffca73bf18
+  outcome_calibration_artifact: checkpoints/modern/pcwm_mapv2_phase9_physics_candidate3_calibration.json
+  outcome_calibration_artifact_sha256: def3ab269bd68bc68673ffe1cbb97580c762c681652e0eb6f037129b88f65e86
+  training_summary: outputs/phase9_physics_candidate3/training_summary.json
+  training_summary_sha256: 6e268a3d8c7e093355a5f836e257f79f735fe96facf4dc473684bed178e53276
+  response_mixture_audit: outputs/phase9_physics_candidate3/response_flow_mixture_validation.json
+  response_mixture_audit_sha256: efe5901a39f2a7b1ffddca27b36ac5ad625af24f7acdf0c2428cd56eaf798691
+  candidate_comparison_audit: outputs/phase9_physics_world_comparison.json
+  candidate_comparison_audit_sha256: dd38d660df37991ac3348a18efcbfe6dac4db4de32775b2e71607eebf0a9b4f2
+  architecture:
+    interaction_backbone: map_conditioned_pcwm_transformer
+    outcome_decoder: hierarchical_transformer_with_task_isolated_physics_residual
+    response_distribution: conditional_flow_matching
+    kinematic_feature_version: 3
+    dt_seconds: 0.1
+    preserved_phase8_temporal_channels: 5
+    exact_physics_temporal_channels: 10
+    exact_physics_global_channels: 10
+    exact_physics_evidence:
+      - constant_velocity_fixed_heading_obb_ttc_seconds_with_validity
+      - following_only_bumper_gap_thw_seconds_with_validity
+      - following_only_drac_mps2_with_validity
+      - radial_closing_speed_mps
+      - exact_euclidean_obb_surface_clearance_m
+      - collision_margin_rate_mps
+      - lateral_corridor_overlap
+    response_samples: 8
+    response_flow_integration_steps: 8
+    response_flow_method: heun
+    response_flow_prior_scale: 0.15
+    deployment_runtime: physics_v3_response_probability_mixture
+    added_outcome_parameters: 230074
+  frozen_state_audit:
+    pcwm_tensors_exact: 262
+    response_flow_tensors_exact: 65
+    all_exact: true
+  training:
+    examples: 2305
+    validation_examples: 346
+    selected_stage: stage1
+    best_epoch: 5
+    selection_metric: constrained_joint_macro_f1
+    stage1_learning_rate: 0.00003
+    stage1_policy: physics_joint_residual_only
+    candidate1_rejection: shared_physics_token_negative_transfer
+    candidate2_rejection: multitask_physics_residual_negative_transfer
+    candidate3_policy: preserve_phase8_heads_and_train_only_physics_joint_residual
+  response_validation:
+    samples_per_response: 8
+    integration_steps: 8
+    pcwm_mean_fde_m: 3.975262403488159
+    flow_min_fde_m: 2.8208541870117188
+    endpoint_diversity_m: 2.0228936672210693
+    exact_obb_clearance_mae_m: 0.7880396246910095
+    ttc_validity_precision: 0.960352422907489
+    ttc_validity_recall: 0.9688888888888889
+    thw_validity_precision: 0.9178082191780822
+    thw_validity_recall: 0.8481012658227848
+    drac_validity_precision: 0.8461538461538461
+    drac_validity_recall: 0.7333333333333333
+  validation_response_mixture:
+    collision_auroc: 0.94633608815427
+    collision_average_precision: 0.8943813154116048
+    collision_calibrated_nll: 0.27373930763431714
+    collision_threshold_0p5_precision: 0.84
+    collision_threshold_0p5_recall: 0.8677685950413223
+    collision_threshold_0p5_mcc: 0.7732201964380085
+    contact_sector_accuracy: 0.8264462809917356
+    contact_sector_macro_f1: 0.764781746031746
+    event_time_bin_accuracy: 0.9338842975206612
+    joint_accuracy: 0.7768595041322314
+    joint_macro_f1_12class: 0.6198521588872467
+    joint_calibrated_nll: 0.9182073473930359
+  delta_vs_phase8:
+    collision_auroc: 0.0
+    collision_average_precision: 0.0
+    collision_calibrated_nll: 0.0
+    contact_sector_macro_f1: 0.0
+    event_time_bin_accuracy: 0.0
+    joint_accuracy: 0.008264462809917328
+    joint_macro_f1_12class: 0.03107419955246049
+    joint_calibrated_nll: -0.0009378790855407715
+  promotion_gates_passed: true
+  simulator_outcomes_remain_authority: true
+  auxiliary_kinematic_metrics_are_not_failure_labels: true
+  learned_planner_supported: false
+  sealed_test_supported: false
+  prohibit_final_test: true
+
+# A 0.05 joint-label-smoothing run improves collision AP and joint accuracy but
+# erases nearly all Phase-7 macro-F1 gain, so it remains a rejected ablation.
+phase8_joint_label_smoothing_ablation:
+  status: rejected_does_not_replace_phase7
+  joint_label_smoothing: 0.05
+  composite_checkpoint_sha256: ba5f46c9622adee7cc35b4ce6346f87a5f380bf690c9dbb8a31400e2e4a4b33e
+  validation:
+    collision_auroc: 0.9365840220385675
+    collision_average_precision: 0.9005079758398689
+    contact_sector_macro_f1: 0.7263630332515781
+    joint_accuracy: 0.702479362487793
+    joint_macro_f1_12class: 0.4943099169492358
+    joint_calibrated_nll: 1.0112264156341553
+  rejection_basis: joint_macro_f1_gain_over_phase5_is_only_0.0010
+  test_split_accessed: false
+
+game_selector:
+  # The active Phase-3 run has one verified IDM planner, so every selected
+  # rank must use the planner-specific utility. Multi-planner coverage is
+  # reserved for P>=2; with P=1 its marginal coverage saturates after rank 1.
+  mode: global_budget_expected_valid_full_utility
+  single_attack_fallback_mode: planner_specific
+  future_multi_planner_mode: multi_planner_coverage
+  shared_attack_budget: 16
+  failure_weight: 1.0
+  uncertainty_weight: 0.20
+  diversity_weight: 0.20
+  realism_weight: 0.15
+  invalid_candidate_score: -1000000.0
+  deterministic_tie_breaking: true
+  supported_modes:
+    - planner_specific
+    - outcome_coverage
+    - global_budget_expected_valid_full_utility
+    - transferable
+    - diagnostic
+    - multi_planner_coverage
+
+accelerator:
+  strategy: single_gpu_candidate_sharding
+  primary_device: cuda:0
+  inference_devices: [cuda:0]
+  precision: bfloat16
+  allow_tf32: true
+  # On the measured PyTorch 2.7.1/Blackwell path, eager BF16 is substantially
+  # faster than torch.compile for the chunked Transformer control flow.
+  compile: false
+  non_blocking_transfers: true
+  pin_memory: true
+  multi_gpu_interface:
+    enabled: false
+    strategy: replicate_model_and_shard_candidates
+    devices: []
+
+training:
+  phases:
+    - phase1_structured_response_pretraining
+    - phase1_feasible_flow_bootstrap_collection
+    - phase2_verified_planner_response_training
+    - phase3_iterative_game_guided_collection
+  epochs: 500
+  batch_size: 64
+  data_loader_workers: 8
+  gradient_accumulation_steps: 1
+  learning_rate: 0.0003
+  weight_decay: 0.00001
+  gradient_clip_norm: 5.0
+  early_stopping_patience: 500
+  validation_metric: response_nll
+  losses:
+    nominal_nll_weight: 1.0
+    response_nll_weight: 1.0
+    failure_bce_weight: 1.0
+    failure_time_weight: 0.25
+    ranking_weight: 0.25
+  label_policy:
+    missing_failure_labels_are_unknown: true
+    offline_recorded_driver_id: 0
+    active_phase_allowed_planner_ids: [0]
+    verified_planner_ids: [1, 2, 3, 4, 5]
+    verified_planner_ids_allowed_from_phase: phase2_verified_planner_response_training
+    planner_specific_training_requires_verified_simulator_response: true
+
+verification:
+  simulator: metadrive
+  render_during_testing: false
+  replay_selected_cases_for_visualization: true
+  persistent_cpu_workers: 32
+  worker_mode: asynchronous
+  candidates_verified_per_scene: 16
+  matched_no_attack_control: true
+  final_acceptance_source: simulator_only
+
+proof_of_feasibility_gates:
+  top_10_percent_failure_recall_min: 0.70
+  dvf_gain_at_equal_budget_min: 2.0
+  simulator_episode_reduction_min: 3.0
+  wall_clock_speedup_min: 2.0
+  planner_count_min: 2

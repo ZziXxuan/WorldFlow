@@ -1,0 +1,197 @@
+schema_version: 1
+
+experiment:
+  study: worldflowtest_main
+  name: full_method
+  protocol: main
+  description: Preregistered black-box budgeted-falsification main comparison.
+
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+determinism:
+  enabled: true
+  python_hash_seed: 0
+  torch_deterministic_algorithms: true
+  cudnn_benchmark: false
+  cublas_workspace_config: ":4096:8"
+
+results:
+  root: results
+  layout: "{study}/{timestamp}_{name}_{tag}_seed{seed}_{config_hash8}"
+
+paths:
+  scenario_data: "${WORLDFLOWTEST_DATA_DIR}"
+  checkpoint_directory: "${WORLDFLOWTEST_CHECKPOINT_DIR}"
+
+budget:
+  unit: vut_episode
+  total: 1000
+  count_all_vut_interactions: true
+  control_sharing: global
+  included_phases:
+    - adaptation
+    - exploration
+    - baseline_training
+    - search
+    - testing
+    - evaluation_harness
+  proposed_allocation:
+    adaptation: 100
+    exploration: 100
+    testing_attacks: 700
+    global_controls: 100
+
+c_risk:
+  arms: [cut_in, hard_brake]
+  scheduler: ucb
+  exploration_coefficient: 1.0
+  duplicate_failure_reward: 0.0
+  invalid_attack_reward: -0.5
+
+scenario:
+  split_file: data/runtime_views/split_seed0/test/view_manifest.json
+  split_role: sealed_final_test
+  training_view: data/runtime_views/split_seed0/train/view_manifest.json
+  validation_kill_view: data/runtime_views/split_seed0/val/view_manifest.json
+  same_initial_scenarios_across_methods: true
+  same_random_seeds_across_methods: true
+
+simulator:
+  backend: flo_metadrive
+  render: false
+  reactive_neighbors: idm_mobil
+  single_tester_agent: true
+  execute_steps: 5
+  max_replans: 20
+  paired_no_attack_control: true
+  charge_control_per_method: false
+  charge_global_control_to_evaluation_harness: true
+
+attribution:
+  interaction_window_m: 50.0
+
+vuts:
+  - id: rl_main
+    role: primary_black_box_vut
+    implementation: generic_black_box_rl_checkpoint
+    checkpoint: "${WORLDFLOWTEST_CHECKPOINT_DIR}/vut/rl_main_amend3_seed0.pt"
+    supports_oracle_intent: false
+  - id: planner_second
+    role: second_main_vut
+    implementation: self_trained_vectorized_il_planner
+    checkpoint: "${WORLDFLOWTEST_CHECKPOINT_DIR}/vut/planner.pt"
+    supports_oracle_intent: true
+    required: false
+    weight_lineage_note: independent from tester-side model checkpoints
+
+training_data_relationship:
+  attack_generator_vs_vut_planner:
+    overlap_declared: true
+    declaration_note: The independently optimized attacker models and rl_main VUT use the same declared train-scene view but share no weights, gradients, rewards, or checkpoint selection; val and sealed test content IDs remain disjoint and the overlap must be disclosed in the paper.
+
+candidate_generator:
+  backbone: flow_matching
+  checkpoint: "${WORLDFLOWTEST_CHECKPOINT_DIR}/modern/flow.pt"
+  num_candidates: 16
+  integration_steps: 20
+  integration_method: heun
+  classifier_free_guidance_scale: 1.5
+  training_condition_dropout_probability: 0.1
+
+ego_response_world_model:
+  enabled: true
+  checkpoint: "${WORLDFLOWTEST_CHECKPOINT_DIR}/modern/world.pt"
+  estimated_nominal_intent: true
+  mc_samples: 8
+  budgeted_vut_adaptation: true
+  verified_acceptance_only: true
+
+ranking:
+  plausibility_weight: 0.15
+  uncertainty_kappa: 2.0
+  epsilon_exploration: 0.10
+
+hard_feasibility:
+  enabled: true
+  max_speed_mps: 45.0
+  max_acceleration_mps2: 7.0
+  max_jerk_mps3: 15.0
+  max_yaw_rate_rps: 1.2
+  require_on_road: true
+  require_recoverable_fallback: true
+
+failure_thresholds:
+  ttc_s: 1.5
+  pet_s: 1.0
+  min_distance_m: 1.0
+  hard_brake_mps2: 4.0
+  hard_brake_duration_s: 0.3
+
+deduplication:
+  delta: 1.0
+  signature:
+    categorical: [failure_type, risk_type, map_cluster, ego_response_class]
+    continuous: [failure_time, delta_x, delta_y, delta_v, delta_yaw]
+  scales: [1.0, 5.0, 2.0, 3.0, 0.5]
+  fixed_before_evaluation: true
+
+metrics:
+  primary:
+    - distinct_verified_failures_at_budget
+    - time_to_first_valid_failure
+  diagnostic:
+    - wall_clock_per_valid_failure
+    - raw_collision_rate
+    - near_miss_rate
+    - hard_brake_rate
+    - invalid_attack_rate
+    - offroad_rate
+    - wm_screening_precision
+    - wm_false_positive_rate
+    - failures_per_1000_rollouts
+    - screening_benefit_vs_vut_cost
+
+statistics:
+  alpha: 0.05
+  primary_comparisons:
+    - full_method_vs_random_attack_on_dvf_at_b
+    - full_method_vs_strongest_non_oracle_baseline_on_dvf_at_b
+  multiplicity_control: holm
+  seed_count: 10
+  paired_unit: experiment_seed
+  paired_test: exact_two_sided_sign_flip
+  paired_difference_confidence_interval: paired_percentile_bootstrap_95
+  bootstrap_resamples: 10000
+  ttff:
+    censor_at_budget: true
+    report: [kaplan_meier_with_95_ci, paired_rmst_difference_with_95_ci]
+    rmst_horizon_episodes: 1000
+  failed_run_policy: retain_as_censored_or_zero_dvf_never_silently_drop
+
+baselines:
+  - random_attack
+  - rule_based_attack
+  - budget_aligned_rl_tester
+  - fm_only_unscreened
+  - fm_analytical_risk_no_world_model
+  - diffusion_same_testing_pipeline
+  - fm_world_model_no_rationality
+
+baseline_definitions:
+  budget_aligned_rl_tester:
+    description: CAT-style learned adversarial tester reimplemented for the flo stack.
+    algorithm: ppo
+    agent_scope: single_tester_agent
+    action_space_contract: shared_hard_filter_and_plausibility_constraints
+    budget_contract: all_training_and_evaluation_vut_in_the_loop_episodes_count_toward_B
+    closest_prior: original_CAT
+    reimplementation_reason: archived_CAT_stack_is_environment_incompatible
+
+reproducibility:
+  hash_algorithm: sha256
+  hash_config: true
+  hash_data: true
+  hash_checkpoints: true
+  record_git_state: true
+  record_environment: true
+  record_gpu: true

@@ -1,0 +1,125 @@
+schema_version: 1
+
+experiment:
+  study: vut_kill_test
+  name: kill_test
+  protocol: kill-test
+  description: Pre-method gate for VUT stability, cost, and non-trivial attackability.
+
+seeds: [0, 1, 2, 3, 4]
+
+determinism:
+  enabled: true
+  python_hash_seed: 0
+  torch_deterministic_algorithms: true
+  cudnn_benchmark: false
+  cublas_workspace_config: ":4096:8"
+
+results:
+  root: results
+  layout: "{study}/{timestamp}_{name}_{tag}_seed{seed}_{config_hash8}"
+
+paths:
+  scenario_data: "${WORLDFLOWTEST_DATA_DIR}"
+  checkpoint_directory: "${WORLDFLOWTEST_CHECKPOINT_DIR}"
+
+budget:
+  unit: vut_episode
+  total: 180
+  count_all_vut_interactions: true
+  allocation:
+    no_attack: 60
+    random_attack: 60
+    rule_cut_in: 30
+    rule_hard_brake: 30
+
+c_risk:
+  arms: [cut_in, hard_brake]
+  scheduler: round-robin
+
+scenario:
+  split: validation_runtime_view
+  requested_scenarios: 20
+  repeated_seeds_per_scenario: 3
+  selection:
+    # Stable across Python/NumPy versions; resolved IDs and indices are written
+    # to kill_test_manifest.json before the first VUT interaction.
+    rule: sha256_ranked_from_runtime_content_scene_ids
+    seed: 0
+    candidate_source: validation_runtime_view_content_ids
+
+simulator:
+  backend: flo_metadrive
+  render: false
+  reactive_neighbors: idm_mobil
+  single_tester_agent: true
+  scenario_reset: explicit_runtime_view_index
+  sequential_seed: false
+
+vut_repetition_seed:
+  # Deterministic is the default contract. A stochastic VUT must provide the
+  # runner's explicit --vut-seed-callable hook or the run fails before reset.
+  contract: deterministic_or_explicit_seed_hook
+
+attribution:
+  interaction_window_m: 50.0
+
+# Must equal configs/main.yaml; enforced by test.
+failure_thresholds:
+  ttc_s: 1.5
+  pet_s: 1.0
+  min_distance_m: 1.0
+  hard_brake_mps2: 4.0
+  hard_brake_duration_s: 0.3
+
+vuts:
+  - id: rule_sanity
+    role: pipeline_debug_only
+    implementation: metadrive_idm_debug_policy
+    supports_oracle_intent: false
+  - id: rl_main
+    role: main_vut_candidate
+    implementation: generic_black_box_rl_checkpoint
+    checkpoint: "${WORLDFLOWTEST_CHECKPOINT_DIR}/vut/rl_main_amend3_seed0.pt"
+    supports_oracle_intent: false
+  - id: planner_second
+    role: second_main_vut_candidate
+    implementation: self_trained_vectorized_il_planner
+    checkpoint: "${WORLDFLOWTEST_CHECKPOINT_DIR}/vut/planner.pt"
+    supports_oracle_intent: true
+    required: false
+    weight_lineage_note: independent from tester-side model checkpoints
+
+attacker:
+  learned_models_enabled: false
+  modes: [none, random, rule_cut_in, rule_hard_brake]
+
+metrics:
+  primary:
+    - no_attack_failure_rate
+    - wall_clock_seconds_per_episode
+    - planner_inference_seconds_per_step
+    - rule_based_critical_rate
+  diagnostic:
+    - invalid_attack_rate
+    - route_completion
+    - collision_rate
+    - near_miss_rate
+    - hard_brake_rate
+
+acceptance_gates:
+  target_no_attack_failure_rate_max: 0.05
+  absolute_no_attack_failure_rate_max: 0.10
+  rule_based_critical_rate_min: 0.05
+  rule_based_critical_rate_max: 0.30
+  invalid_attack_rate_max: 0.30
+  note: Thresholds are preregistered design gates, not observed results; gates apply per-VUT; planner_second must pass before entering main experiments.
+
+reproducibility:
+  hash_algorithm: sha256
+  hash_config: true
+  hash_data: true
+  hash_checkpoints: true
+  record_git_state: true
+  record_environment: true
+  record_gpu: true

@@ -1,0 +1,1440 @@
+{
+  "catalog_sha256": "b63766109b39d20fdf73d57ae9d37743ca0790286067e007c0dc5be97d76260e",
+  "count_prepared_files": 75,
+  "count_unique": 75,
+  "dataset_mapping_sha256": "8d9efad267bc6e85823667190b240499c6499ab61dd7518c455f0c9b5c6650dd",
+  "dataset_summary_sha256": "2f1d9d244a637cc48f201af00637decdda4d626c91898062919e98b29b34c130",
+  "entries": [
+    {
+      "adversary_id": "1359",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000200_147523154981adb3.npz"
+      ],
+      "prepared_sha256": [
+        "d457048e450d04c611de63fe6b0f372bd82b94011379e9477a8c4b5efdd2978b"
+      ],
+      "raw_aliases": [],
+      "raw_key": "279.pkl",
+      "raw_relpath": "279.pkl",
+      "raw_sha256": "de900fcf5b2b87a162be731a92b856bb6bf9d1801b2822da5c7aec9efa2207bb",
+      "scene_id": "147523154981adb3",
+      "sdc_id": "2197",
+      "split": "val",
+      "view_index": 0
+    },
+    {
+      "adversary_id": "1361",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000210_1ae145f51ed16c80.npz"
+      ],
+      "prepared_sha256": [
+        "ed0e7c502d18b55b96ce497371968fbca90a87961abced498659a33199ed75a3"
+      ],
+      "raw_aliases": [],
+      "raw_key": "288.pkl",
+      "raw_relpath": "288.pkl",
+      "raw_sha256": "757d05f30957cc5fd875f7e7f4e5ab14100550ca35ba7987b9ec1ef81f5bb6cb",
+      "scene_id": "1ae145f51ed16c80",
+      "sdc_id": "4154",
+      "split": "val",
+      "view_index": 1
+    },
+    {
+      "adversary_id": "1769",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000460_1e3afbdba9ed5759.npz"
+      ],
+      "prepared_sha256": [
+        "91e7cae23f98443c13a16aafd87bec587b29eabc3296c16f286754f44004791e"
+      ],
+      "raw_aliases": [],
+      "raw_key": "63.pkl",
+      "raw_relpath": "63.pkl",
+      "raw_sha256": "e891c1409cd32beda94a0f53fdae4fb94d5d668ac4099ee7972d256d71838032",
+      "scene_id": "1e3afbdba9ed5759",
+      "sdc_id": "1857",
+      "split": "val",
+      "view_index": 2
+    },
+    {
+      "adversary_id": "8",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000497_1ea69f2511d624f7.npz"
+      ],
+      "prepared_sha256": [
+        "aa9d560152e5461ad20697d148d6b110c3e0d2bb79c72f1d9720cf97094549ac"
+      ],
+      "raw_aliases": [],
+      "raw_key": "97.pkl",
+      "raw_relpath": "97.pkl",
+      "raw_sha256": "5fa41253f87e7e0473637bbc94921d2269d4d1f2647c2ff9cb9b08a8efb223aa",
+      "scene_id": "1ea69f2511d624f7",
+      "sdc_id": "110",
+      "split": "val",
+      "view_index": 3
+    },
+    {
+      "adversary_id": "610",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000063_1f27be97d892e8ac.npz"
+      ],
+      "prepared_sha256": [
+        "a9d0040b2c1a932a8f5baaa7e940e42bfa590b9fc88981646d16ba3b3c348769"
+      ],
+      "raw_aliases": [],
+      "raw_key": "155.pkl",
+      "raw_relpath": "155.pkl",
+      "raw_sha256": "ccec4da1e4e944a8ad543074f9defe9200514aeaf7bff2b3cebf9a4cf34201b3",
+      "scene_id": "1f27be97d892e8ac",
+      "sdc_id": "3058",
+      "split": "val",
+      "view_index": 4
+    },
+    {
+      "adversary_id": "1028",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000143_309ef774434fb4d5.npz"
+      ],
+      "prepared_sha256": [
+        "714e6a07789fce285fea13753ea605bf6bc45c6c21ef3e939053017a12775846"
+      ],
+      "raw_aliases": [],
+      "raw_key": "227.pkl",
+      "raw_relpath": "227.pkl",
+      "raw_sha256": "29925d126d48044d854438848c9592b593ee814a7facad7b2b7cad08111c7485",
+      "scene_id": "309ef774434fb4d5",
+      "sdc_id": "1310",
+      "split": "val",
+      "view_index": 5
+    },
+    {
+      "adversary_id": "1105",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000300_30ab0688cef1dac2.npz"
+      ],
+      "prepared_sha256": [
+        "1d42b38e2284f5d8d17a49842bc72fb552a2fc68dce65992d8b3cafe8813990a"
+      ],
+      "raw_aliases": [],
+      "raw_key": "369.pkl",
+      "raw_relpath": "369.pkl",
+      "raw_sha256": "242c219bffdf64d1430c195536006cdc5401d333b83d2163cf8f730137b6d886",
+      "scene_id": "30ab0688cef1dac2",
+      "sdc_id": "2088",
+      "split": "val",
+      "view_index": 6
+    },
+    {
+      "adversary_id": "1473",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000117_32ffba14439de1d1.npz"
+      ],
+      "prepared_sha256": [
+        "ce6f33c36e1288f4f2261686531b1b1479f78d4b1f86da361cf148e56981a738"
+      ],
+      "raw_aliases": [],
+      "raw_key": "203.pkl",
+      "raw_relpath": "203.pkl",
+      "raw_sha256": "59d6fa65c6ad36896bfb6414764e96d187d9a783149ab4751087ff9b9672c0cd",
+      "scene_id": "32ffba14439de1d1",
+      "sdc_id": "5184",
+      "split": "val",
+      "view_index": 7
+    },
+    {
+      "adversary_id": "1401",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000464_39e8d6abbf9cc6e7.npz"
+      ],
+      "prepared_sha256": [
+        "ac0037866d8f7a3b71e50f1c9a460fcc85d4b11d5776f5b4e8e991a6e944c970"
+      ],
+      "raw_aliases": [],
+      "raw_key": "67.pkl",
+      "raw_relpath": "67.pkl",
+      "raw_sha256": "840bcf13ad9961648be504ddd6e2dcbceb272125bf1096d2ac2d3b63307d5da3",
+      "scene_id": "39e8d6abbf9cc6e7",
+      "sdc_id": "1632",
+      "split": "val",
+      "view_index": 8
+    },
+    {
+      "adversary_id": "102",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000111_3b54a2fe03f86bd0.npz"
+      ],
+      "prepared_sha256": [
+        "4c0c825cd3c97316a673f2ef1e23b78ec628e5a28f2d67d5c3423980952803ea"
+      ],
+      "raw_aliases": [],
+      "raw_key": "199.pkl",
+      "raw_relpath": "199.pkl",
+      "raw_sha256": "761cbaecc16c57677ed784b67fe8a6dad51b17470757fa53ee8f0122dcdd557d",
+      "scene_id": "3b54a2fe03f86bd0",
+      "sdc_id": "150",
+      "split": "val",
+      "view_index": 9
+    },
+    {
+      "adversary_id": "806",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000165_3c465e21bafc05ce.npz"
+      ],
+      "prepared_sha256": [
+        "2d636abd53f1c109bc2253a8a618b7929c8e4856e0c37ed2a02112e567c778ae"
+      ],
+      "raw_aliases": [],
+      "raw_key": "247.pkl",
+      "raw_relpath": "247.pkl",
+      "raw_sha256": "b61d51d6e0589dcae043e6876e9cfc913e6e01a9a855410f302c3f638de7fe13",
+      "scene_id": "3c465e21bafc05ce",
+      "sdc_id": "966",
+      "split": "val",
+      "view_index": 10
+    },
+    {
+      "adversary_id": "6",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000090_3ccddd67c0564889.npz"
+      ],
+      "prepared_sha256": [
+        "6e85e0e0d4feb4550a8227d36f0b6d4f243be8f46c8d768f79fecd776c3d9941"
+      ],
+      "raw_aliases": [],
+      "raw_key": "18.pkl",
+      "raw_relpath": "18.pkl",
+      "raw_sha256": "6755ddfdedfe48436a7c8e7470fb8c12fd165cc4dde0d5473f0b0e9131ab1509",
+      "scene_id": "3ccddd67c0564889",
+      "sdc_id": "56",
+      "split": "val",
+      "view_index": 11
+    },
+    {
+      "adversary_id": "293",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000468_3d54e83341114a55.npz"
+      ],
+      "prepared_sha256": [
+        "1aee5251f1a9d9822f5a34e4ee499e6c303d297481bbed4e9b6ec4b214bd3237"
+      ],
+      "raw_aliases": [],
+      "raw_key": "70.pkl",
+      "raw_relpath": "70.pkl",
+      "raw_sha256": "8749bbcce78336ae1f9d62407832b4522053797b97f896dc48c815123a092d1a",
+      "scene_id": "3d54e83341114a55",
+      "sdc_id": "392",
+      "split": "val",
+      "view_index": 12
+    },
+    {
+      "adversary_id": "436",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000235_3d5f208e71d12f6c.npz"
+      ],
+      "prepared_sha256": [
+        "d82e334b8c2b2d9d17bb1337c15530d51838bc3d0195fcba7b61f796b5e923a3"
+      ],
+      "raw_aliases": [],
+      "raw_key": "31.pkl",
+      "raw_relpath": "31.pkl",
+      "raw_sha256": "f7df9e2ec399471b133d3e62c04a4f4195671691bb47e64954f3d31a028d766c",
+      "scene_id": "3d5f208e71d12f6c",
+      "sdc_id": "727",
+      "split": "val",
+      "view_index": 13
+    },
+    {
+      "adversary_id": "51",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000498_3e807868d4e0c821.npz"
+      ],
+      "prepared_sha256": [
+        "530368ad711d6a380faee2d0d7ddd356dcfe7d55410f11c1ee2d69048c1465f0"
+      ],
+      "raw_aliases": [],
+      "raw_key": "98.pkl",
+      "raw_relpath": "98.pkl",
+      "raw_sha256": "02d6cf5efdbc24dd8ba7dd8bbde35c3ff69c14eb5f46b0436b50571d13ff4163",
+      "scene_id": "3e807868d4e0c821",
+      "sdc_id": "320",
+      "split": "val",
+      "view_index": 14
+    },
+    {
+      "adversary_id": "1216",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000162_3f4ba69807d09547.npz"
+      ],
+      "prepared_sha256": [
+        "b19f855766b15b3482a431e8556e0db5314344082da2d7b60eea532c4a9e625c"
+      ],
+      "raw_aliases": [],
+      "raw_key": "244.pkl",
+      "raw_relpath": "244.pkl",
+      "raw_sha256": "114ff34ba92e67c291496de399a2b4e1cb5e0b9fd459d81227fe4bf42b1db1a5",
+      "scene_id": "3f4ba69807d09547",
+      "sdc_id": "3170",
+      "split": "val",
+      "view_index": 15
+    },
+    {
+      "adversary_id": "6",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000047_3fc7a965bc670fe0.npz"
+      ],
+      "prepared_sha256": [
+        "72eb1f512bc5c1499486e974c1e5ab2c4bfc941a87f3f34628982b99857e04fc"
+      ],
+      "raw_aliases": [],
+      "raw_key": "140.pkl",
+      "raw_relpath": "140.pkl",
+      "raw_sha256": "04b964778f65bb9c812c92bfc597597de16167d18ee290d5c9c01f0b4a74e6ab",
+      "scene_id": "3fc7a965bc670fe0",
+      "sdc_id": "98",
+      "split": "val",
+      "view_index": 16
+    },
+    {
+      "adversary_id": "242",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000275_4155a337010950c7.npz"
+      ],
+      "prepared_sha256": [
+        "35c0edce2ba2e808d3e71e243ad39b2cc96fb921f250678dbfe69fec5c6bf1f4"
+      ],
+      "raw_aliases": [],
+      "raw_key": "346.pkl",
+      "raw_relpath": "346.pkl",
+      "raw_sha256": "a47606ca2531fbe6d00552f8fc287d0a5aa3cb75371e2049defd639eefcfbd47",
+      "scene_id": "4155a337010950c7",
+      "sdc_id": "2341",
+      "split": "val",
+      "view_index": 17
+    },
+    {
+      "adversary_id": "1934",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000449_4247946730d4f7ad.npz"
+      ],
+      "prepared_sha256": [
+        "8a0efa604728eda7154969bb8e4ec23efbcbb3503af16516dfae0f7c5a8d52b6"
+      ],
+      "raw_aliases": [],
+      "raw_key": "53.pkl",
+      "raw_relpath": "53.pkl",
+      "raw_sha256": "a0cf1facc79c672a5c745236a06faea2b69e0e21708221b6dff4874db7c12fc2",
+      "scene_id": "4247946730d4f7ad",
+      "sdc_id": "1935",
+      "split": "val",
+      "view_index": 18
+    },
+    {
+      "adversary_id": "1518",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000320_486aa4fdaaac0134.npz"
+      ],
+      "prepared_sha256": [
+        "33c4ceab50930bf17d1b3b1671c8adfbf675ce2d57148da3bd557338cfb9692b"
+      ],
+      "raw_aliases": [],
+      "raw_key": "387.pkl",
+      "raw_relpath": "387.pkl",
+      "raw_sha256": "9355d48ee44e6824b64b2a76ce63c44765499455c4fc8fd79c28833a9ee27d63",
+      "scene_id": "486aa4fdaaac0134",
+      "sdc_id": "4853",
+      "split": "val",
+      "view_index": 19
+    },
+    {
+      "adversary_id": "1304",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000002_4bba082c0cd7f9d1.npz"
+      ],
+      "prepared_sha256": [
+        "22225615f0d4fafee61f8baa612ec4843f1505b80a5958124b7f96cedf3bba26"
+      ],
+      "raw_aliases": [],
+      "raw_key": "10.pkl",
+      "raw_relpath": "10.pkl",
+      "raw_sha256": "1aed7b7ca8ef14da095ec7db226e2b1976a132f0fdcf42263c41cdc6d197879b",
+      "scene_id": "4bba082c0cd7f9d1",
+      "sdc_id": "1902",
+      "split": "val",
+      "view_index": 20
+    },
+    {
+      "adversary_id": "1069",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000339_5060f881443f897e.npz"
+      ],
+      "prepared_sha256": [
+        "ca8f1b8ca09794ddbfe4fc0affe2ced6e342670a1f60cdcf2ee5f66d692389e1"
+      ],
+      "raw_aliases": [],
+      "raw_key": "403.pkl",
+      "raw_relpath": "403.pkl",
+      "raw_sha256": "c120cc73aaa8ba86bd1c02067a5ddb81b40a0fd613e7c93ef05ae4c8165d461f",
+      "scene_id": "5060f881443f897e",
+      "sdc_id": "1131",
+      "split": "val",
+      "view_index": 21
+    },
+    {
+      "adversary_id": "476",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000330_514e73a92eee649a.npz"
+      ],
+      "prepared_sha256": [
+        "fe2a9aa94ab4c2479e26e21316ae226789aca5347a40a2e7b806e5ddd120ba35"
+      ],
+      "raw_aliases": [],
+      "raw_key": "396.pkl",
+      "raw_relpath": "396.pkl",
+      "raw_sha256": "3ae37d2672085747ff4c7cf831402c96ed87084b7bf8b3e8b82ae9e53a97a1f7",
+      "scene_id": "514e73a92eee649a",
+      "sdc_id": "2396",
+      "split": "val",
+      "view_index": 22
+    },
+    {
+      "adversary_id": "467",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000132_52c52008c55d71f7.npz"
+      ],
+      "prepared_sha256": [
+        "8fb9f9d75a5a8b29df0080cc5a2c816b1132e8633fc3cdb85ef61b6da39d5d7f"
+      ],
+      "raw_aliases": [],
+      "raw_key": "217.pkl",
+      "raw_relpath": "217.pkl",
+      "raw_sha256": "c70b81880e54f940594b0fa813c5b629b009e2e465f77b61c726bbdf7597cd2a",
+      "scene_id": "52c52008c55d71f7",
+      "sdc_id": "634",
+      "split": "val",
+      "view_index": 23
+    },
+    {
+      "adversary_id": "3660",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000018_5303667ff810708e.npz"
+      ],
+      "prepared_sha256": [
+        "f6e35a997f7a029d0becc03e5b7a4649bc3f295dae3cf563fec5bb60bca3c737"
+      ],
+      "raw_aliases": [],
+      "raw_key": "114.pkl",
+      "raw_relpath": "114.pkl",
+      "raw_sha256": "c58e6bbe43e71b677fbf9fab01d1dc80eb1df1ba984f09a4febf86a127eb3455",
+      "scene_id": "5303667ff810708e",
+      "sdc_id": "4180",
+      "split": "val",
+      "view_index": 24
+    },
+    {
+      "adversary_id": "1757",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000375_5a0c4ebb5567d452.npz"
+      ],
+      "prepared_sha256": [
+        "2293bc21d7c0b50883d16cd9a08ff857b317bbd7ec02ae56901c06b640f2d720"
+      ],
+      "raw_aliases": [],
+      "raw_key": "436.pkl",
+      "raw_relpath": "436.pkl",
+      "raw_sha256": "fdbb4432963213d269f21ca7ced64a690cf2cd886125d776a4669c52c67f05cd",
+      "scene_id": "5a0c4ebb5567d452",
+      "sdc_id": "1834",
+      "split": "val",
+      "view_index": 25
+    },
+    {
+      "adversary_id": "1404",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000370_5eee6b8c47b6e614.npz"
+      ],
+      "prepared_sha256": [
+        "591691cf021e83bbafd5c840ace96222f58235803868b7c09a87acd7e0ab7653"
+      ],
+      "raw_aliases": [],
+      "raw_key": "431.pkl",
+      "raw_relpath": "431.pkl",
+      "raw_sha256": "feeac16b084d01a4f5c137fda88fa15164e9a9bb5dd7d0d56db0e66aae2d0b40",
+      "scene_id": "5eee6b8c47b6e614",
+      "sdc_id": "1582",
+      "split": "val",
+      "view_index": 26
+    },
+    {
+      "adversary_id": "1606",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000125_6089d9e7319f831e.npz"
+      ],
+      "prepared_sha256": [
+        "4ed8e0f8faec502be0e147f921a7f14ca0652ffd7d4c7a387b9efad05ecbed16"
+      ],
+      "raw_aliases": [],
+      "raw_key": "210.pkl",
+      "raw_relpath": "210.pkl",
+      "raw_sha256": "25ae9f1fe27dae2ee74de771b0fcf81350c2a5bc730015709f57894e66a74823",
+      "scene_id": "6089d9e7319f831e",
+      "sdc_id": "2806",
+      "split": "val",
+      "view_index": 27
+    },
+    {
+      "adversary_id": "1512",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000285_6357a131666ee1f4.npz"
+      ],
+      "prepared_sha256": [
+        "4e51dee1c4038708512d7cd92211a39cd622e2093e3ac7f22d912e2c4a937c3a"
+      ],
+      "raw_aliases": [],
+      "raw_key": "355.pkl",
+      "raw_relpath": "355.pkl",
+      "raw_sha256": "ebc31a9295eed4b221419ff70cb6bb93990a82876ba91770738192c962528739",
+      "scene_id": "6357a131666ee1f4",
+      "sdc_id": "2158",
+      "split": "val",
+      "view_index": 28
+    },
+    {
+      "adversary_id": "1458",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000374_660d39147a17ce99.npz"
+      ],
+      "prepared_sha256": [
+        "481bdb9811b15d629922fd730db1d347d71488e0d45aa137b7772ee05d571327"
+      ],
+      "raw_aliases": [],
+      "raw_key": "435.pkl",
+      "raw_relpath": "435.pkl",
+      "raw_sha256": "4558f0fc799b791f614ffb14807817214a8e0b5fafdee1bc5bae82992917044a",
+      "scene_id": "660d39147a17ce99",
+      "sdc_id": "1558",
+      "split": "val",
+      "view_index": 29
+    },
+    {
+      "adversary_id": "930",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000222_691e91dffe131cd.npz"
+      ],
+      "prepared_sha256": [
+        "31134a6317876efbcf82ec9d6f6e9b0a8074f3869c6dd6201076420a28868096"
+      ],
+      "raw_aliases": [],
+      "raw_key": "299.pkl",
+      "raw_relpath": "299.pkl",
+      "raw_sha256": "6a56298b78c628bb9e0074f773ca534d9694759ddfed747f3330b0927d7ab8ef",
+      "scene_id": "691e91dffe131cd",
+      "sdc_id": "1706",
+      "split": "val",
+      "view_index": 30
+    },
+    {
+      "adversary_id": "2385",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000195_757710384872e114.npz"
+      ],
+      "prepared_sha256": [
+        "494a78f0c9356efc16b1dc279158acfab00c9b2af3a69befe6886666f8c68276"
+      ],
+      "raw_aliases": [],
+      "raw_key": "274.pkl",
+      "raw_relpath": "274.pkl",
+      "raw_sha256": "92887df2d2baa9822ea6ee6d311a034908c32a6de9b4bc79419490079533748b",
+      "scene_id": "757710384872e114",
+      "sdc_id": "2387",
+      "split": "val",
+      "view_index": 31
+    },
+    {
+      "adversary_id": "31",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000206_7910fe599608451a.npz"
+      ],
+      "prepared_sha256": [
+        "2fa3d3bf2ee93db1f5488b6f1270f94fce0ec5b5ba9915fb3e39244da20696a8"
+      ],
+      "raw_aliases": [],
+      "raw_key": "284.pkl",
+      "raw_relpath": "284.pkl",
+      "raw_sha256": "55df576db05d7143ef8a67d213472efb3a00be0300be42b735744bb2f9128435",
+      "scene_id": "7910fe599608451a",
+      "sdc_id": "228",
+      "split": "val",
+      "view_index": 32
+    },
+    {
+      "adversary_id": "3",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000304_7a17b9e1b2ba281e.npz"
+      ],
+      "prepared_sha256": [
+        "55313fc25e8a03f5d6ae393c01372a5321998121c07cf70b51a49b94d412b64c"
+      ],
+      "raw_aliases": [],
+      "raw_key": "372.pkl",
+      "raw_relpath": "372.pkl",
+      "raw_sha256": "9de065e35bea20b8d6bbe03098c8044affd22fdcd1ae2921d1ccf9c1b47e90aa",
+      "scene_id": "7a17b9e1b2ba281e",
+      "sdc_id": "244",
+      "split": "val",
+      "view_index": 33
+    },
+    {
+      "adversary_id": "539",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000342_7c5a5b46c111a8ab.npz"
+      ],
+      "prepared_sha256": [
+        "f1afefb920ff4dc806a923c06dd9bc25f4c0b5c9ad6336df34f64f1569e34fc6"
+      ],
+      "raw_aliases": [],
+      "raw_key": "406.pkl",
+      "raw_relpath": "406.pkl",
+      "raw_sha256": "b935e0afc6360a4a97b0118c82320d1ff362ec0b9cc157c545c1fa9b7802bf6a",
+      "scene_id": "7c5a5b46c111a8ab",
+      "sdc_id": "965",
+      "split": "val",
+      "view_index": 34
+    },
+    {
+      "adversary_id": "1043",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000284_82eb606a346e3315.npz"
+      ],
+      "prepared_sha256": [
+        "a190f079fa7364c3d3746ed5889e615eb9393b075d3408dc9cf68e381625add0"
+      ],
+      "raw_aliases": [],
+      "raw_key": "354.pkl",
+      "raw_relpath": "354.pkl",
+      "raw_sha256": "4d53e5d777519bebbd22bf3746edfe761cd9cc3ea0014a134205def64cb5fca9",
+      "scene_id": "82eb606a346e3315",
+      "sdc_id": "1391",
+      "split": "val",
+      "view_index": 35
+    },
+    {
+      "adversary_id": "984",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000141_834b4a111d144c9f.npz"
+      ],
+      "prepared_sha256": [
+        "21c2a20ed7c1bd036277f51c2f506d95946fda3dc1f955b45e9845d9f1d73554"
+      ],
+      "raw_aliases": [],
+      "raw_key": "225.pkl",
+      "raw_relpath": "225.pkl",
+      "raw_sha256": "faf1438f66ceb9a545e295086dc33e839f43768e457e4eedf54541b8d7b54f1d",
+      "scene_id": "834b4a111d144c9f",
+      "sdc_id": "2124",
+      "split": "val",
+      "view_index": 36
+    },
+    {
+      "adversary_id": "1578",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000087_85242f3b318077b6.npz"
+      ],
+      "prepared_sha256": [
+        "df763cbb544fb93147fa350a938191b522ca0daf11dbe85bcfdac9da56c5a807"
+      ],
+      "raw_aliases": [],
+      "raw_key": "177.pkl",
+      "raw_relpath": "177.pkl",
+      "raw_sha256": "e4d30d2862206487a94dab29eec14b0db56bcc380cd5e60586e5a6915919e71d",
+      "scene_id": "85242f3b318077b6",
+      "sdc_id": "2108",
+      "split": "val",
+      "view_index": 37
+    },
+    {
+      "adversary_id": "2372",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000139_8b122dede6040bc1.npz"
+      ],
+      "prepared_sha256": [
+        "285b9bea647308bbb2e22b0bdbb1f6791dfda0662cd727eb60519e28274ccd90"
+      ],
+      "raw_aliases": [],
+      "raw_key": "223.pkl",
+      "raw_relpath": "223.pkl",
+      "raw_sha256": "49268791b368ff32f3996212f1f67ac8e948cfc647f1ca6aaff34957d286e762",
+      "scene_id": "8b122dede6040bc1",
+      "sdc_id": "6754",
+      "split": "val",
+      "view_index": 38
+    },
+    {
+      "adversary_id": "270",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000334_8b47fe6d35232c35.npz"
+      ],
+      "prepared_sha256": [
+        "96f0fe6b144840d6bb62c1ab514a7937a327c3d6ef2083d7e1b0a416a8e3942d"
+      ],
+      "raw_aliases": [],
+      "raw_key": "4.pkl",
+      "raw_relpath": "4.pkl",
+      "raw_sha256": "3136de06f3266f1fafe6f34ad85debd7ce853c60bb787bb0c6435f8c3d22cfac",
+      "scene_id": "8b47fe6d35232c35",
+      "sdc_id": "840",
+      "split": "val",
+      "view_index": 39
+    },
+    {
+      "adversary_id": "1064",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000031_8b61297341e449b2.npz"
+      ],
+      "prepared_sha256": [
+        "f7dbcfb8748e7f8b76217b7aa9dbb2d5ac15b9cfdedb1ea5d75cdff3c66a856e"
+      ],
+      "raw_aliases": [],
+      "raw_key": "126.pkl",
+      "raw_relpath": "126.pkl",
+      "raw_sha256": "0c13902dfee95cccf86d05cd0ecd90b02fb847291852b65fa59f37f7b2106c67",
+      "scene_id": "8b61297341e449b2",
+      "sdc_id": "3342",
+      "split": "val",
+      "view_index": 40
+    },
+    {
+      "adversary_id": "292",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000260_8fee08283874a636.npz"
+      ],
+      "prepared_sha256": [
+        "e2c8caf5589b8f215d3ecba634d6f20abf77520b9ffc4a41a11b4b86885a3153"
+      ],
+      "raw_aliases": [],
+      "raw_key": "332.pkl",
+      "raw_relpath": "332.pkl",
+      "raw_sha256": "3d08f11f3bef655624b5285d41b5aa27f17dc2edec2df21f0070e22cc52d3a9f",
+      "scene_id": "8fee08283874a636",
+      "sdc_id": "1467",
+      "split": "val",
+      "view_index": 41
+    },
+    {
+      "adversary_id": "803",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000400_90e9792a0c0fb62f.npz"
+      ],
+      "prepared_sha256": [
+        "91efdabdfae97d36309bbf4ac3c5dfb39800ead9f4ed6e7bedcd4a7844b6d10d"
+      ],
+      "raw_aliases": [],
+      "raw_key": "459.pkl",
+      "raw_relpath": "459.pkl",
+      "raw_sha256": "16e64e54f92be8910843f79d3fa0ed4945eb6a0eb46bf1f8f5d42b37665a902b",
+      "scene_id": "90e9792a0c0fb62f",
+      "sdc_id": "2818",
+      "split": "val",
+      "view_index": 42
+    },
+    {
+      "adversary_id": "451",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000479_95f370d3a8dd6a5d.npz"
+      ],
+      "prepared_sha256": [
+        "5996bb15742acb2dfa4fdb496a55b4922539345713bd96b11eec55101dcb5272"
+      ],
+      "raw_aliases": [],
+      "raw_key": "80.pkl",
+      "raw_relpath": "80.pkl",
+      "raw_sha256": "f71e24dded4e077027069a73c933ebdd1a0c5fbb2412fb2c2a717c43aed11e81",
+      "scene_id": "95f370d3a8dd6a5d",
+      "sdc_id": "705",
+      "split": "val",
+      "view_index": 43
+    },
+    {
+      "adversary_id": "749",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000159_9b66d2ba55f36357.npz"
+      ],
+      "prepared_sha256": [
+        "44a3e8caad3e248b048ad6b27fb95b9ecb8624f5b593977a54df4172cce0dfab"
+      ],
+      "raw_aliases": [],
+      "raw_key": "241.pkl",
+      "raw_relpath": "241.pkl",
+      "raw_sha256": "b341c2b345f92674487f882cbd2b548867ab35377e4b1cc5409938dd519c998f",
+      "scene_id": "9b66d2ba55f36357",
+      "sdc_id": "1070",
+      "split": "val",
+      "view_index": 44
+    },
+    {
+      "adversary_id": "5",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000349_9d109f86382d6bb3.npz"
+      ],
+      "prepared_sha256": [
+        "b68194889402145044499e0e9fff086610c0043223e3b0b0e50aa136ac0aadd1"
+      ],
+      "raw_aliases": [],
+      "raw_key": "412.pkl",
+      "raw_relpath": "412.pkl",
+      "raw_sha256": "34643c1adc35e71e936a855dd1c973deec1e9e494c65f42dc4ca8bcf0bef553b",
+      "scene_id": "9d109f86382d6bb3",
+      "sdc_id": "72",
+      "split": "val",
+      "view_index": 45
+    },
+    {
+      "adversary_id": "261",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000484_a02eac0d55e9da8b.npz"
+      ],
+      "prepared_sha256": [
+        "b83c7cd8aa53e885f93a1124a029ceb7adcc810df35b3cc1ba5608644d903d74"
+      ],
+      "raw_aliases": [],
+      "raw_key": "85.pkl",
+      "raw_relpath": "85.pkl",
+      "raw_sha256": "be965c6f7fbf099cbc9f19a549434b00107d0b3b13dfb5cdb02f19b95f91b249",
+      "scene_id": "a02eac0d55e9da8b",
+      "sdc_id": "330",
+      "split": "val",
+      "view_index": 46
+    },
+    {
+      "adversary_id": "1",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000480_a0f05e903c48cf0.npz"
+      ],
+      "prepared_sha256": [
+        "ef5c0ae8f4db535fdfda321bf997de0ff6a485c96f9f3f247091b6e908509341"
+      ],
+      "raw_aliases": [],
+      "raw_key": "81.pkl",
+      "raw_relpath": "81.pkl",
+      "raw_sha256": "f5d4182a5e7ab23343a6c0646b969f6f8b10e00187b15626d80ce51aed6ac6e0",
+      "scene_id": "a0f05e903c48cf0",
+      "sdc_id": "100",
+      "split": "val",
+      "view_index": 47
+    },
+    {
+      "adversary_id": "1150",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000230_a230965f7df2b4b9.npz"
+      ],
+      "prepared_sha256": [
+        "2f2e761a088bc077174064eba50e71214fefe04fb5ace0508911f9d630578b3f"
+      ],
+      "raw_aliases": [],
+      "raw_key": "305.pkl",
+      "raw_relpath": "305.pkl",
+      "raw_sha256": "edc66b7b0c368241e2bcc0c9eb40831dbcb7d400217a863a6ea525c82e85a5af",
+      "scene_id": "a230965f7df2b4b9",
+      "sdc_id": "1422",
+      "split": "val",
+      "view_index": 48
+    },
+    {
+      "adversary_id": "1002",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000187_a515335fa269476a.npz"
+      ],
+      "prepared_sha256": [
+        "ea2447a3b345809fb9b7d6edc18259ebf4cf7f9782b85b0fbe6910c56849650f"
+      ],
+      "raw_aliases": [],
+      "raw_key": "267.pkl",
+      "raw_relpath": "267.pkl",
+      "raw_sha256": "34f3595a52f3b1ebbde9d9354acfb69d76190915b48f8f73582f128af3dc9126",
+      "scene_id": "a515335fa269476a",
+      "sdc_id": "1260",
+      "split": "val",
+      "view_index": 49
+    },
+    {
+      "adversary_id": "659",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000250_a64e0d927c4df845.npz"
+      ],
+      "prepared_sha256": [
+        "c8613f09b6c70aba60e0b4b0e4eeecd6806b7ddc2852d59129a3508339b51d90"
+      ],
+      "raw_aliases": [],
+      "raw_key": "323.pkl",
+      "raw_relpath": "323.pkl",
+      "raw_sha256": "5c4f91646f70414f795052d0bb82f1e90ace60c9aed4a99066eb833c3ecda00f",
+      "scene_id": "a64e0d927c4df845",
+      "sdc_id": "666",
+      "split": "val",
+      "view_index": 50
+    },
+    {
+      "adversary_id": "1264",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000039_a6cd56740c0dfb0e.npz"
+      ],
+      "prepared_sha256": [
+        "624942b400adebdd8150b8fc607e170c9fc82e5fcf4ef7dab6f52ea99a32bffb"
+      ],
+      "raw_aliases": [],
+      "raw_key": "133.pkl",
+      "raw_relpath": "133.pkl",
+      "raw_sha256": "c12dd5f4aed87cd86457237e93718ad4c248e412be1b663f4144b7dc305603c1",
+      "scene_id": "a6cd56740c0dfb0e",
+      "sdc_id": "1271",
+      "split": "val",
+      "view_index": 51
+    },
+    {
+      "adversary_id": "1766",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000423_a9c6704842b818b0.npz"
+      ],
+      "prepared_sha256": [
+        "2d2a0fd2a041df534209faf9343548ad2ed773d449035a03c1b36f4e51838ee9"
+      ],
+      "raw_aliases": [],
+      "raw_key": "48.pkl",
+      "raw_relpath": "48.pkl",
+      "raw_sha256": "5a2b7a03c769e7ad0fecfc941b6a75d8eb0a12e984605e03e1b746cd21192f95",
+      "scene_id": "a9c6704842b818b0",
+      "sdc_id": "2184",
+      "split": "val",
+      "view_index": 52
+    },
+    {
+      "adversary_id": "46",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000467_b2604601015e2ce1.npz"
+      ],
+      "prepared_sha256": [
+        "251ef86c1a284486764ab4b0277672b1ba2b19ed4e69ded7a9e726853c8fa142"
+      ],
+      "raw_aliases": [],
+      "raw_key": "7.pkl",
+      "raw_relpath": "7.pkl",
+      "raw_sha256": "b0f1d2afb8a4a9fbfa1e3372d721927872f5b206995573a383b1fceb1c93e848",
+      "scene_id": "b2604601015e2ce1",
+      "sdc_id": "228",
+      "split": "val",
+      "view_index": 53
+    },
+    {
+      "adversary_id": "778",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000398_b2adc4b2a86f6287.npz"
+      ],
+      "prepared_sha256": [
+        "d38aac219bfe78e59619cba6f4ecb3f9f0800556031b28fbe46b8a963ef0f81f"
+      ],
+      "raw_aliases": [],
+      "raw_key": "457.pkl",
+      "raw_relpath": "457.pkl",
+      "raw_sha256": "3f33b5b4f0849461c36b365f7a63efbabc1596d7e7c6bf8f050afc8b2b3190ed",
+      "scene_id": "b2adc4b2a86f6287",
+      "sdc_id": "1177",
+      "split": "val",
+      "view_index": 54
+    },
+    {
+      "adversary_id": "412",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000255_b3fcaf4952e7e8fb.npz"
+      ],
+      "prepared_sha256": [
+        "b7972f57cb4525b19010cf9ab0a883c8fd6ccd770b1c18b3b6c4fcac1ba60028"
+      ],
+      "raw_aliases": [],
+      "raw_key": "328.pkl",
+      "raw_relpath": "328.pkl",
+      "raw_sha256": "3c1a1cf5fed766853379952ee78b323256bdb955e59d7329bf40c67c269e7070",
+      "scene_id": "b3fcaf4952e7e8fb",
+      "sdc_id": "501",
+      "split": "val",
+      "view_index": 55
+    },
+    {
+      "adversary_id": "909",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000114_b4a3bfc8180e9077.npz"
+      ],
+      "prepared_sha256": [
+        "652f40c931a757aa6abcab647edce5b609e5267eb656e9953f9fb5ee45758355"
+      ],
+      "raw_aliases": [],
+      "raw_key": "200.pkl",
+      "raw_relpath": "200.pkl",
+      "raw_sha256": "f33d63258ad813c85188417dc6fcfcd442803c1ebe953364ea73f764261ba115",
+      "scene_id": "b4a3bfc8180e9077",
+      "sdc_id": "1256",
+      "split": "val",
+      "view_index": 56
+    },
+    {
+      "adversary_id": "2226",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000458_b69728663cdec58d.npz"
+      ],
+      "prepared_sha256": [
+        "f2404d3fd8dff9ea3f51a5c2d75732187183b0b0df02200a9857b5edfa21f854"
+      ],
+      "raw_aliases": [],
+      "raw_key": "61.pkl",
+      "raw_relpath": "61.pkl",
+      "raw_sha256": "1d861bed2ef6d9c50f9fe452d3e6eb2ba33344d11a56c97ba8b26db0cb27d833",
+      "scene_id": "b69728663cdec58d",
+      "sdc_id": "2481",
+      "split": "val",
+      "view_index": 57
+    },
+    {
+      "adversary_id": "21",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000043_bb1043429e3d91d.npz"
+      ],
+      "prepared_sha256": [
+        "b067f5465da6ffea9bf927d5363724a4ec921eff4ee40b9dd9b847542abdfd32"
+      ],
+      "raw_aliases": [],
+      "raw_key": "137.pkl",
+      "raw_relpath": "137.pkl",
+      "raw_sha256": "0f355c681a070af77f436a51797afc7b928e803321ec4d02267f81b047441bc2",
+      "scene_id": "bb1043429e3d91d",
+      "sdc_id": "2368",
+      "split": "val",
+      "view_index": 58
+    },
+    {
+      "adversary_id": "8",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000071_bbc17e2d7f52d7b5.npz"
+      ],
+      "prepared_sha256": [
+        "8dcc62919525499710fbf74d597ae795f7a1f4af5a54dece876aacd4cc007742"
+      ],
+      "raw_aliases": [],
+      "raw_key": "162.pkl",
+      "raw_relpath": "162.pkl",
+      "raw_sha256": "be77d857714194e33521c86de667d83d5035f129337555a0a0272845d202722f",
+      "scene_id": "bbc17e2d7f52d7b5",
+      "sdc_id": "353",
+      "split": "val",
+      "view_index": 59
+    },
+    {
+      "adversary_id": "1770",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000310_c00ae4083462c175.npz"
+      ],
+      "prepared_sha256": [
+        "5eea048d660a5a796b369870ee6421b646bc9637fa6cb474098d36b710396baa"
+      ],
+      "raw_aliases": [],
+      "raw_key": "378.pkl",
+      "raw_relpath": "378.pkl",
+      "raw_sha256": "732837ba365e349f108b30ff57f61da93df35b9f6b8195c6411c6372de894099",
+      "scene_id": "c00ae4083462c175",
+      "sdc_id": "1976",
+      "split": "val",
+      "view_index": 60
+    },
+    {
+      "adversary_id": "2485",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000131_c05a3939cd580414.npz"
+      ],
+      "prepared_sha256": [
+        "444d8f926c7d01be77faa496c8d0c6edc4c24ee9ebbd5b2f8e2dc96dfe05090e"
+      ],
+      "raw_aliases": [],
+      "raw_key": "216.pkl",
+      "raw_relpath": "216.pkl",
+      "raw_sha256": "6bf32907290f1a76bb6aa4ec2fee62a773cd3d4b4e4f46aab2e1eef76829b244",
+      "scene_id": "c05a3939cd580414",
+      "sdc_id": "3151",
+      "split": "val",
+      "view_index": 61
+    },
+    {
+      "adversary_id": "369",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000181_ced31b4c400e258d.npz"
+      ],
+      "prepared_sha256": [
+        "1d6587905ce650089c24fb741ade70e696f14a2c890e7e8447a79b859cbeba91"
+      ],
+      "raw_aliases": [],
+      "raw_key": "261.pkl",
+      "raw_relpath": "261.pkl",
+      "raw_sha256": "c75957e5a463d9647b48d5d03a005aac73da34c8b2dd7a3cba9d79965a0d31cf",
+      "scene_id": "ced31b4c400e258d",
+      "sdc_id": "1278",
+      "split": "val",
+      "view_index": 62
+    },
+    {
+      "adversary_id": "426",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000476_cf2caed4c2d6c9e4.npz"
+      ],
+      "prepared_sha256": [
+        "af0531012d51f4924bdefb600fc12e32e412cfe193aaa401157f5773d5d5f7f4"
+      ],
+      "raw_aliases": [],
+      "raw_key": "78.pkl",
+      "raw_relpath": "78.pkl",
+      "raw_sha256": "39e53269542c49665697eb6243ca49276d3dd9aee50f66d0d8dc968e87918c73",
+      "scene_id": "cf2caed4c2d6c9e4",
+      "sdc_id": "732",
+      "split": "val",
+      "view_index": 63
+    },
+    {
+      "adversary_id": "2106",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000357_d1b6a028844651d3.npz"
+      ],
+      "prepared_sha256": [
+        "4190a8326d83c5568cb294b388f790cb6a25c3444427478c5f2cc3aeac5dcfef"
+      ],
+      "raw_aliases": [],
+      "raw_key": "42.pkl",
+      "raw_relpath": "42.pkl",
+      "raw_sha256": "e1da47a568c931ef268b8607d67e2571c4d9f085787c908e94c9ff808e5c6978",
+      "scene_id": "d1b6a028844651d3",
+      "sdc_id": "2513",
+      "split": "val",
+      "view_index": 64
+    },
+    {
+      "adversary_id": "1955",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000189_d8e2b38d43cc19b3.npz"
+      ],
+      "prepared_sha256": [
+        "4f4bc7fb80f95a8a9311ddc0d9d493933a7b85b4e191399d5aead46226f63422"
+      ],
+      "raw_aliases": [],
+      "raw_key": "269.pkl",
+      "raw_relpath": "269.pkl",
+      "raw_sha256": "8e57a612153f9222fc44ad758c866b7cb47da1e7631bd78b3af0c4841b238c43",
+      "scene_id": "d8e2b38d43cc19b3",
+      "sdc_id": "1978",
+      "split": "val",
+      "view_index": 65
+    },
+    {
+      "adversary_id": "869",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000016_e2d0fb9c2fa89c33.npz"
+      ],
+      "prepared_sha256": [
+        "71ee5c5d0d88fe5e79a181081ac4763c0180439e54f7b9aed81d749f3ae14d52"
+      ],
+      "raw_aliases": [],
+      "raw_key": "112.pkl",
+      "raw_relpath": "112.pkl",
+      "raw_sha256": "2de7be19a80f1875145027df71b24c3b6ca7eb4aaebd6afa34bf11f530410ea7",
+      "scene_id": "e2d0fb9c2fa89c33",
+      "sdc_id": "1037",
+      "split": "val",
+      "view_index": 66
+    },
+    {
+      "adversary_id": "1004",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000442_e42c9f897c818026.npz"
+      ],
+      "prepared_sha256": [
+        "cb3f347130bbb2860cdd7ed5e22564da601e2c5684875ddcf6fe13f49f080f5f"
+      ],
+      "raw_aliases": [],
+      "raw_key": "497.pkl",
+      "raw_relpath": "497.pkl",
+      "raw_sha256": "91b53f158a2b0b6202497e9dd7036b0cde0c5846620d78e79b2a6541807a7caf",
+      "scene_id": "e42c9f897c818026",
+      "sdc_id": "1933",
+      "split": "val",
+      "view_index": 67
+    },
+    {
+      "adversary_id": "1133",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000360_e838c1676d9a320c.npz"
+      ],
+      "prepared_sha256": [
+        "2073cae2391afe8f1b7be4090713a72615fb016f5802068b643a91f73094c56a"
+      ],
+      "raw_aliases": [],
+      "raw_key": "422.pkl",
+      "raw_relpath": "422.pkl",
+      "raw_sha256": "ad602d9cc11f5837bb6ab39ec1bfdbe72aa8a44b450be57736027f282c4ba58e",
+      "scene_id": "e838c1676d9a320c",
+      "sdc_id": "1875",
+      "split": "val",
+      "view_index": 68
+    },
+    {
+      "adversary_id": "577",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000046_e8f75331c27e18f9.npz"
+      ],
+      "prepared_sha256": [
+        "2748949ac01c9c24cdc41957dc99242b3c958818823abfea546ad4177d04fae8"
+      ],
+      "raw_aliases": [],
+      "raw_key": "14.pkl",
+      "raw_relpath": "14.pkl",
+      "raw_sha256": "009e1d122c3421d2723dbee2039b6e4caf6692fd2c76cc28a7a4008825f5be0f",
+      "scene_id": "e8f75331c27e18f9",
+      "sdc_id": "2929",
+      "split": "val",
+      "view_index": 69
+    },
+    {
+      "adversary_id": "2102",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000176_eb68c892458cb397.npz"
+      ],
+      "prepared_sha256": [
+        "4eac8b902280865bf94c2ad467915273d4d2eae2ea34af74cd1393dcded57062"
+      ],
+      "raw_aliases": [],
+      "raw_key": "257.pkl",
+      "raw_relpath": "257.pkl",
+      "raw_sha256": "5a00efaac99f06005ce72cc72ee20e988f74ec7a8c3494f6addcf58a5142a3b3",
+      "scene_id": "eb68c892458cb397",
+      "sdc_id": "3450",
+      "split": "val",
+      "view_index": 70
+    },
+    {
+      "adversary_id": "1178",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000167_ec5fd750cfde767c.npz"
+      ],
+      "prepared_sha256": [
+        "f79098c34556d4be1baebcc91e30067ca4b36f3648f6e3f4e7fe7f7732426939"
+      ],
+      "raw_aliases": [],
+      "raw_key": "249.pkl",
+      "raw_relpath": "249.pkl",
+      "raw_sha256": "698582210a0c9fd6481edbc45b4bd661d04e28635d045b537c7435e3782e010d",
+      "scene_id": "ec5fd750cfde767c",
+      "sdc_id": "3556",
+      "split": "val",
+      "view_index": 71
+    },
+    {
+      "adversary_id": "536",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000440_ee648280ce58d30a.npz"
+      ],
+      "prepared_sha256": [
+        "ff3ad13cbcc7530cd0b134fe59901433b786ea4152a549fdf3300c586a582b90"
+      ],
+      "raw_aliases": [],
+      "raw_key": "495.pkl",
+      "raw_relpath": "495.pkl",
+      "raw_sha256": "052eb8db79601008d4a63d58ae7ea71eab6da46bfce7e996bebfa324bee4e931",
+      "scene_id": "ee648280ce58d30a",
+      "sdc_id": "794",
+      "split": "val",
+      "view_index": 72
+    },
+    {
+      "adversary_id": "1903",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000365_f087b774e0e88dea.npz"
+      ],
+      "prepared_sha256": [
+        "d266ee410af92ddbf3dbddaeb7d48a7153172bd64f3fb73977eada198a20b9e0"
+      ],
+      "raw_aliases": [],
+      "raw_key": "427.pkl",
+      "raw_relpath": "427.pkl",
+      "raw_sha256": "f5d04cb19261da8c93693af3999d89aa8109b0f40fed89a84633c0872056db51",
+      "scene_id": "f087b774e0e88dea",
+      "sdc_id": "1963",
+      "split": "val",
+      "view_index": 73
+    },
+    {
+      "adversary_id": "876",
+      "anchor_index": 10,
+      "history_steps": 11,
+      "prepared_relpaths": [
+        "000225_fbba969138f0237b.npz"
+      ],
+      "prepared_sha256": [
+        "12695faa60daee95838c1655cc60f850ada22f1f5d58ee1005ece5d3e3950859"
+      ],
+      "raw_aliases": [],
+      "raw_key": "300.pkl",
+      "raw_relpath": "300.pkl",
+      "raw_sha256": "72d613ae17561a929ed2b62352276d6ffdc6ce05da43b34d615fc8852a2eff6c",
+      "scene_id": "fbba969138f0237b",
+      "sdc_id": "1230",
+      "split": "val",
+      "view_index": 74
+    }
+  ],
+  "role": "kill_gate",
+  "scene_id_set_sha256": "2e0b956a2fb0f524a0986fc0900857fa75cc3c17912c2873db7a95b3fa437131",
+  "schema_version": 1,
+  "source_split_manifest_sha256": "2761741ddc79e10240ccdf9b086114ea3dd9f24e9f8ffa8066f70a7740e2b64e",
+  "split": "val",
+  "view_manifest_sha256": "35fad059bbc9b3bb45893384d5c097703af6793e1eb9bb91a551d4db2f49bdbe"
+}
